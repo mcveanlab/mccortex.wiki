@@ -48,7 +48,7 @@ Calling Variants
 
 Uses the graph and paths (`refAndSamples.ctx`, `refAndSamples.ctp`) to call variants that are saved to the file `denovo.bubbles.gz`
 
-    ctx31 denovo.bubbles.gz denovo
+    ctx31 unique denovo.bubbles.gz denovo
 
 Creates files `denovo.vcf` and `denovo.5pflank.fa`.  We then map the flanks with:
 
