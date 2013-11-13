@@ -1,3 +1,3 @@
 Welcome to the ninja-cortex wiki!
 
-Check out [[Workflow Examples]].
+Check out [[Installation]] and [[Workflow Examples]].
