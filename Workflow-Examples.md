@@ -50,16 +50,22 @@ Uses the graph and paths (`refAndSamples.ctx`, `refAndSamples.ctp`) to call vari
 
     ctx31 unique denovo.bubbles.gz denovo
 
-Creates files `denovo.vcf` and `denovo.5pflank.fa`.  We then map the flanks with:
+Creates files `denovo.vcf` and `denovo.5pflank.fa`.  We then map the putative variant flanks. We can do this with [[stampy|http://www.well.ox.ac.uk/project-stampy]]:
 
-    stampy.py -G hg19 hg19.fa
-    stampy.py -g hg19 -H hg19
+    stampy.py -G hg19 hg19.fa  # create hg19.stidx
+    stampy.py -g hg19 -H hg19  # create hg19.sthsh
     stampy.py -g hg19 -h hg19 --inputformat=fasta -M denovo.5pflank.fa > denovo.5pflank.sam
+
+or [[BWA|http://bio-bwa.sourceforge.net]]:
+
+    bwa index hg19.fa
+    bwa mem hg19.fa denovo.5pflank.fa > denovo.5pflank.sam
+
+Then we align the alleles to the reference and generate a VCF
+
     ctx31 place denovo.vcf denovo.sam hg19.fa
 
-This generates a VCF of sites.
-
-Genotyping variants is not implemented yet.
+This generates a VCF of sites. Genotyping variants is not yet implemented.
 
 Pulling out contigs
 -------------------
