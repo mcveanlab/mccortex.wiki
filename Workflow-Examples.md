@@ -37,6 +37,8 @@ Now we have cortex graphs of the reference and our samples with sequencing error
 
 ## Read Threading
 
+Thread reads through the graph to assist in assembly:
+
     ctx31 thread -m 80G \
                  --col 0 --seq hg19.fa \
                  --col 1 --seq2 NA12878.1.fq NA12878.2.fq \
