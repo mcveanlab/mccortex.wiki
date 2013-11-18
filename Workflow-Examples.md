@@ -1,5 +1,4 @@
-Graph Construction
-------------------
+## Graph Construction
 Construct graphs for three samples (using 70GB ram):
 
     ctx31 build -m 70G -k 31 --sample NA12878 --seq input.fq.gz NA12878.ctx
@@ -10,8 +9,13 @@ Construct graph for the reference (hg19)
 
     ctx31 build -m 70G -k 31 --sample hg19 --seq hg19.fa.gz hg19.ctx
 
-Error Cleaning
---------------
+## Merging Binaries
+
+Merge multiple graphs together. Graphs are kept as separate colours unless the --flatten option is used. To combine three graphs into refAndSamples.ctx:
+
+    ctx31 join refAndSamples.ctx NA12878.ctx Mickey.ctx Minnie.ctx
+
+## Error Cleaning
 There are two options here depending on sequence coverage.
 
 A) 'Clean' graphs to remove sequencing error (per sample, for high coverage samples)
@@ -31,8 +35,7 @@ B) Alternatively merge uncleaned samples then clean on the population (multiple 
 
 Now we have cortex graphs of the reference and our samples with sequencing error removed.
 
-Read Threading
---------------
+## Read Threading
 
     ctx31 thread -m 80G \
                  --col 0 --seq hg19.fa \
@@ -41,8 +44,7 @@ Read Threading
                  --col 3 --seq Minnie.sam \
                  refAndSamples.ctp refAndSamples.ctx
 
-Calling Variants
-----------------
+## Calling Variants
 
     ctx31 call -p refAndSamples.ctp refAndSamples.ctx denovo.bubbles.gz
 
@@ -67,12 +69,10 @@ Then we align the alleles to the reference and generate a VCF
 
 This generates a VCF of sites. Genotyping variants is not yet implemented.
 
-Pulling out contigs
--------------------
+## Pulling out contigs
 
 Pull out contigs from an individual in a population.  Fills in low coverage gaps in sequence from the population if unconfounded.
 
     ctx31 contigs -p refAndSamples.ctp --nsamples 1000 --print refAndSamples.ctx
 
 Specify how many contigs you want with `--nsamples 1000`. De-duplicating contigs and validation is not implemented. 
-
