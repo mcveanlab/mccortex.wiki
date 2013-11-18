@@ -37,7 +37,7 @@ Now we have cortex graphs of the reference and our samples with sequencing error
 
 ## Read Threading
 
-Thread reads through the graph to assist in assembly:
+Thread reads through the graph to assist in assembly, generating file `refAndSamples.ctp`:
 
     ctx31 thread -m 80G \
                  --col 0 --seq hg19.fa \
