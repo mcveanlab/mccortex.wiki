@@ -57,7 +57,7 @@ Uses the graph and paths (`refAndSamples.ctx`, `refAndSamples.ctp`) to call vari
 Creates files `denovo.vcf` and `denovo.5pflank.fa`.  We then map the putative variant flanks. We can do this with [[stampy|http://www.well.ox.ac.uk/project-stampy]]:
 
     stampy.py -G hg19 hg19.fa  # create hg19.stidx
-    stampy.py -g hg19 -H hg19  # create hg19.sthsh
+    stampy.py -g hg19 -H hg19  # create hg19.sthash
     stampy.py -g hg19 -h hg19 --inputformat=fasta -M denovo.5pflank.fa > denovo.5pflank.sam
 
 or [[BWA|http://bio-bwa.sourceforge.net]]:
@@ -67,7 +67,7 @@ or [[BWA|http://bio-bwa.sourceforge.net]]:
 
 Then we align the alleles to the reference and generate a VCF
 
-    ctx31 place denovo.vcf denovo.sam hg19.fa
+    ctx31 place denovo.vcf denovo.sam hg19.fa > denovo.placed.vcf
 
 This generates a VCF of sites. Genotyping variants is not yet implemented.
 
@@ -75,6 +75,6 @@ This generates a VCF of sites. Genotyping variants is not yet implemented.
 
 Pull out contigs from an individual in a population.  Fills in low coverage gaps in sequence from the population if unconfounded.
 
-    ctx31 contigs -p refAndSamples.ctp --nsamples 1000 --print refAndSamples.ctx
+    ctx31 contigs -p refAndSamples.ctp --colour 1 --ncontigs 1000 --print --out refAndSamples.contigs.fa refAndSamples.ctx
 
-Specify how many contigs you want with `--nsamples 1000`. De-duplicating contigs and validation is not implemented. 
+Specify how many contigs you want with `--ncontigs 1000`. De-duplicating contigs and validation is not implemented. 
