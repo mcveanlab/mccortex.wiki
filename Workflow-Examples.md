@@ -9,7 +9,7 @@ Construct graph for the reference (hg19)
 
     ctx31 build -m 70G -k 31 --sample hg19 --seq hg19.fa.gz hg19.ctx
 
-## Merging Binaries
+## Merging Graphs
 
 Merge multiple graphs together. Graphs are kept as separate colours unless the --flatten option is used. To combine three graphs into refAndSamples.ctx:
 
@@ -45,6 +45,12 @@ Thread reads through the graph to assist in assembly, generating file `refAndSam
                  --col 2 --seq Mickey.bam \
                  --col 3 --seq Minnie.sam \
                  refAndSamples.ctp refAndSamples.ctx
+
+## Merge Path Files
+
+Similar to the `join` command, `pjoin` merges path files.
+
+    ctx31 pjoin refAndNA12878.ctp ref.ctp NA12878.ctp
 
 ## Calling Variants
 
