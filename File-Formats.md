@@ -1,11 +1,11 @@
-# Sequence Files
+### Sequence Files
 
 Ninja-Cortex currently supports reading FASTA, FASTQ, SAM and BAM files. Also supports gzipped files.
 File formats are auto-detected. Commands can also read from a pipe e.g.
 
     ctx31 build -k 21 --sample MrSample --seq <(cat data/*.fa) mrsample.k21.ctx
 
-# Graph & Path Files
+### Graph & Path Files
 
 Cortex graph files are store in `.ctx` files. Data about graph connectivity / assembly paths are stored in `.ctp` files.
 
