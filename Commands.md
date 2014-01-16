@@ -1,0 +1,24 @@
+To call a command:
+
+    ctx31 <command> <options>
+
+Available commands are:
+
+    Command     |                Explanation
+----------------|---------------------------------------------
+[[view]]        | view and check a cortex graph file (.ctx)
+[[healthcheck]] | load and check a cortex graph file (.ctx)
+[[clean]]       | clean errors from a graph
+[[join]]        | combine graphs, filter graph intersections
+[[supernodes]]  | pull out supernodes
+[[subgraph]]    | filter a subgraph using seed kmers
+[[reads]]       | filter reads against a graph
+[[extend]]      | extend contigs using a graph
+[[contigs]]     | pull out contigs for a sample
+[[inferedges]]  | infer graph edges before calling `thread`
+[[thread]]      | thread reads through cleaned population
+[[pview]]       | view read threading information
+[[pmerge]]      | merge path files (.ctp)
+[[call]]        | call variants
+[[unique]]      | remove duplicated bubbles, produce VCF
+[[place]]       | place variants and genotype
