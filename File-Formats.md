@@ -5,7 +5,7 @@ File formats are auto-detected. Commands can also read from a pipe e.g.
 
     ctx31 build -k 21 --sample MrSample --seq <(cat data/*.fa) mrsample.k21.ctx
 
-It is a bad idea to use such a pipe to merge files of different formats into a single --seq argument. This also includes FASTQ files with different quality offsets.
+It is a bad idea to use such a pipe to merge files of different formats into a single `--seq` argument. This also includes FASTQ files with different quality offsets.
 
 ### Graph & Path Files
 
