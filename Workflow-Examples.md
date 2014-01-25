@@ -1,4 +1,18 @@
+### Table of Contents
+- [Graph Construction](#BuildGraph)  
+- [Merge Graphs](#MergeGraphs)
+- [Error Cleaning](#ErrorCleaning)
+- [Read Threading](#ReadThreading)
+- [Merge Paths](#MergePaths)
+- [Call Variants](#CallVariants)
+- [Assemble Contigs](#AssembleContigs)
+- [Filter Subgraph](#FilterSubgraph)
+- [Filter Reads](#FilterReads)
+- [Plot Graph](#PlotGraph)
+
+<a name="BuildGraph"/>
 ## Graph Construction
+
 Construct graphs for three samples (using 70GB ram):
 
     ctx31 build -m 70G -k 31 --sample NA12878 --seq input.fq.gz NA12878.ctx
@@ -9,12 +23,14 @@ Construct graph for the reference (hg19)
 
     ctx31 build -m 70G -k 31 --sample hg19 --seq hg19.fa.gz hg19.ctx
 
+<a name="MergeGraphs"/>
 ## Merging Graphs
 
 Merge multiple graphs together. Graphs are kept as separate colours unless the --flatten option is used. To combine three graphs into refAndSamples.ctx:
 
     ctx31 join refAndSamples.ctx NA12878.ctx Mickey.ctx Minnie.ctx
 
+<a name="ErrorCleaning"/>
 ## Error Cleaning
 There are two options here depending on sequence coverage.
 
@@ -35,6 +51,7 @@ B) Alternatively merge uncleaned samples then clean on the population (multiple 
 
 Now we have cortex graphs of the reference and our samples with sequencing error removed.
 
+<a name="ReadThreading" />
 ## Read Threading
 
 Thread reads through the graph to assist in assembly, generating file `refAndSamples.ctp`:
@@ -46,12 +63,14 @@ Thread reads through the graph to assist in assembly, generating file `refAndSam
                  --col 3 --seq Minnie.sam \
                  refAndSamples.ctp refAndSamples.ctx
 
+<a name="MergePaths" />
 ## Merge Path Files
 
 Similar to the `join` command, `pjoin` merges path files.
 
     ctx31 pjoin refAndNA12878.ctp ref.ctp NA12878.ctp
 
+<a name="CallVariants" />
 ## Calling Variants
 
     ctx31 call -p refAndSamples.ctp refAndSamples.ctx denovo.bubbles.gz
@@ -77,10 +96,42 @@ Then we align the alleles to the reference and generate a VCF
 
 This generates a VCF of sites. Genotyping variants is not yet implemented.
 
-## Pulling out contigs
+<a name="AssembleContigs" />
+## Assemble Contigs
 
 Pull out contigs from an individual in a population.  Fills in low coverage gaps in sequence from the population if unconfounded.
 
     ctx31 contigs -p refAndSamples.ctp --colour 1 --ncontigs 1000 --print --out refAndSamples.contigs.fa refAndSamples.ctx
 
 Specify how many contigs you want with `--ncontigs 1000`. De-duplicating contigs and validation is not implemented. 
+
+<a name="FilterSubgraph" />
+## Filter A Subgraph
+
+Pull out a region of interest using a set of reads or kmers. The subgraph command searches out from the seed kmers by `dist` kmers (`dist >= 0`).
+
+    ctx31 subgraph --seq contig.fa contig.ctx 100 graph.ctx
+
+Input is `graph.ctx`, output is saved to `contig.ctx`. You can specify particular colours on the input to keep in the output. Add the `--invert` option to invert the kmers selected - only take those further than `dist` kmers.
+
+<a name="FilterReads" />
+## Filter Reads Against A Graph
+
+Filter reads by whether or not they share a kmer with a graph:
+
+    ctx31 reads [--fasta|--fastq] --seq in1.fa out.se --seq2 in.1.fq in.2.fq out.pair in.ctx
+
+Will save reads from `in1.fa` to `out.se.fa.gz` and from `in.1.fq`,`in.2.fq` to `out.pair.1.fa.gz`,`out.pair.2.fa.gz`. Output options are `--fasta` or `--fastq`. Paired end reads (`--seq2`) are considered touching the graph if either read shares one or more kmers with the graph. Add the `--invert` option to select reads that DO NOT touch the graph.
+
+<a name="PlotGraph" />
+## Plot Graph
+
+Requires [GraphViz](http://www.graphviz.org/) which provides the `dot` command.  Flattens any colours in the graph:
+
+    ./scripts/cortex_to_graphviz.pl graph.ctx:0,3 | dot -Tpdf > kmers.pdf
+
+Or to merge adjacent kmers add the `--simplify` option:
+
+    ./scripts/cortex_to_graphviz.pl --simplify graph.ctx:0,3 | dot -Tpdf > contigs.pdf
+
+Or you can just use `./scripts/cortex_to_graphviz.pl` to generate dot files.
