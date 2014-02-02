@@ -6,6 +6,7 @@ Available commands are:
 
     Command     |                Explanation
 ----------------|---------------------------------------------
+[[build]]       | build a cortex graph (.ctx)
 [[view]]        | view and check a cortex graph file (.ctx)
 [[healthcheck]] | load and check a cortex graph file (.ctx)
 [[clean]]       | clean errors from a graph
