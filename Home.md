@@ -1,6 +1,6 @@
 Welcome to the ninja-cortex wiki!
 
-Check out [[Installation]], [[File Formats]] and [[Workflow Examples]].
+Check out [[Installation]], [[commands]], [[File Formats]] and [[Workflow Examples]].
 
 If you find a bug, please submit it as an [[Issue|https://github.com/noporpoise/ninja-cortex/issues]] on github.
 
