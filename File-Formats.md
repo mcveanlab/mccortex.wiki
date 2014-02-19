@@ -35,7 +35,7 @@ These are .dot which the `dot` command reads to create pretty pdf files.  Downlo
 
 Alternatively, create an intermediary .dot file:
 
-    ctx31 supernodes --graphviz --out graph.dot graph.dot
+    ctx31 supernodes --graphviz --out graph.dot graph.ctx
     dot -Tpdf graph.dot > graph.pdf
 
 
