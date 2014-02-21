@@ -8,7 +8,7 @@ Available commands are:
 ----------------|---------------------------------------------
 [[build]]       | build a cortex graph (.ctx)
 [[view]]        | view and check a cortex graph file (.ctx)
-[[healthcheck]] | load and check a cortex graph file (.ctx)
+[[check]]       | load and check a cortex graph file (.ctx)
 [[clean]]       | clean errors from a graph
 [[join]]        | combine graphs, filter graph intersections
 [[supernodes]]  | pull out supernodes
