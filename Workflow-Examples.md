@@ -135,3 +135,11 @@ Or to merge adjacent kmers add the `--simplify` option:
     ./scripts/cortex_to_graphviz.pl --simplify graph.ctx:0,3 | dot -Tpdf > contigs.pdf
 
 Or you can just use `./scripts/cortex_to_graphviz.pl` to generate dot files.
+
+You can generate a plot of a de Bruijn graph straight from sequence files using `scripts/seq2pdf.sh`:
+
+    ./scripts/seq2pdf.sh --simplify 3 <(echo ACAACACGT) <(echo CCACACAA) > out.pdf
+
+Usage is: `./scripts/seq2pdf.sh [--simplify] <kmer> <file1> [file2] > out.pdf`.  Files can be of types FASTA, FASTQ, SAM, BAM, TXT or even gzipped. Requires graphviz.
+
+
