@@ -5,6 +5,7 @@
 - [Read Threading](#ReadThreading)
 - [Merge Paths](#MergePaths)
 - [Call Variants](#CallVariants)
+- [Compare to a reference](#CallBreakpoints)
 - [Assemble Contigs](#AssembleContigs)
 - [Filter Subgraph](#FilterSubgraph)
 - [Filter Reads](#FilterReads)
@@ -113,6 +114,15 @@ Then we align the alleles to the reference and generate a VCF
     ctx31 place denovo.vcf denovo.sam hg19.fa > denovo.placed.vcf
 
 This generates a VCF of sites. Genotyping variants is not yet implemented.
+
+<a name="CallBreakpoints" />
+## Compare to a Reference
+
+If you have an assembled genome, you can compare your sequenced samples to it to identify large variants and re-arrangements:
+
+    ctx31 breakpoints -m 100G --seq hg19.fa --out breakpoints.txt.gz -p PlutoAndGoofy.ctp PlutoAndGoofy.ctx
+
+The breakpoints command identifies where your samples diverge from the reference and rejoin it elsewhere. This could be small regions of clustered SNPs, inversions or translocations.
 
 <a name="AssembleContigs" />
 ## Assemble Contigs
