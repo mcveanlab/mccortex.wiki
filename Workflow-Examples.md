@@ -27,7 +27,7 @@ Construct graph for the reference (hg19)
 <a name="MergeGraphs"/>
 ## Merging Graphs
 
-Merge multiple graphs together. Graphs are kept as separate colours unless the --flatten option is used. To combine three graphs into refAndSamples.ctx:
+Merge multiple graphs together. Graphs are kept as separate colours unless the `--flatten` option is used. To combine three graphs into refAndSamples.ctx:
 
     ctx31 join --out refAndSamples.ctx NA12878.ctx Mickey.ctx Minnie.ctx
 
