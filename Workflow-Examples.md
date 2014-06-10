@@ -109,7 +109,11 @@ Pull out contigs from an individual in a population.  Fills in low coverage gaps
 
     ctx31 contigs -p refAndSamples.ctp --colour 1 --ncontigs 1000 --print --out refAndSamples.contigs.fa refAndSamples.ctx
 
-Specify how many contigs you want with `--ncontigs 1000`. De-duplicating contigs and validation is not implemented. 
+Specify how many contigs you want with `--ncontigs 1000`. 
+
+The `contigs` command uses random kmers to seed contigs, therefore it prints duplicates contigs and some contigs that are substrings of others. To remove duplicate contigs you can use the `rmsubstr` command:
+
+    ctx31 rmsubstr -m 10G --out refAndSamples.contigs.rmdup.fa refAndSamples.contigs.fa
 
 <a name="FilterSubgraph" />
 ## Filter A Subgraph
