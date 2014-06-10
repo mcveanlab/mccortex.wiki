@@ -71,12 +71,15 @@ This edits `in.ctx` to add missing edges between kmers. Later steps assume all e
 
 Thread reads through the graph to assist in assembly, generating file `refAndSamples.ctp`:
 
-    ctx31 thread -m 80G \
-                 --col 0 --seq hg19.fa \
-                 --col 1 --seq2 NA12878.1.fq NA12878.2.fq \
-                 --col 2 --seq Mickey.bam \
-                 --col 3 --seq Minnie.sam \
-                 refAndSamples.ctp refAndSamples.ctx
+    ctx31 thread -m 80G --seq2 NA12878.1.fq NA12878.2.fq --out NA12878.ctp refAndSamples.ctx:1
+    ctx31 thread -m 80G --seqi Mickey.bam --out Mickey.ctp refAndSamples.ctx:2
+    ctx31 thread -m 80G --seqi Minnie.sam --out Minnie.ctp refAndSamples.ctx:3
+
+Now the path files `NA12878.ctp`, `Mickey.ctp` and `Minnie.ctp` are ready to be used alongside their respective graphs, e.g.:
+
+    ctx31 contigs -m 100G -p 1:NA12878.ctp -p 2:Mickey.ctp -p 3:Minnie.ctp refAndSamples.ctx
+
+Note: the reference is colour 0 in the above example.
 
 <a name="MergePaths" />
 ## Merge Path Files
