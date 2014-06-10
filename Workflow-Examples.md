@@ -28,13 +28,13 @@ Construct graph for the reference (hg19)
 
 Merge multiple graphs together. Graphs are kept as separate colours unless the --flatten option is used. To combine three graphs into refAndSamples.ctx:
 
-    ctx31 join refAndSamples.ctx NA12878.ctx Mickey.ctx Minnie.ctx
+    ctx31 join --out refAndSamples.ctx NA12878.ctx Mickey.ctx Minnie.ctx
 
 <a name="ErrorCleaning"/>
 ## Error Cleaning
 There are two options here depending on sequence coverage.
 
-A) 'Clean' graphs to remove sequencing error (per sample, for high coverage samples)
+A) 'Clean' graphs to remove sequencing error (per sample, for high coverage samples):
 
     ctx31 clean NA12878.clean.ctx NA12878.ctx
     ctx31 clean Mickey.clean.ctx Mickey.ctx
@@ -44,12 +44,21 @@ A) 'Clean' graphs to remove sequencing error (per sample, for high coverage samp
 
     ctx31 join -m 80G refAndSamples.clean.ctx hg19.ctx NA12878.clean.ctx Mickey.clean.ctx Minnie.clean.ctx
 
-B) Alternatively merge uncleaned samples then clean on the population (multiple low depth samples). Uses 80GB ram:
+B) Alternatively merge uncleaned samples then clean on the population (multiple low depth samples). Uses 100GB ram:
 
-    ctx31 join -m 80G refAndSamples.ctx hg19.ctx NA12878.clean.ctx Mickey.clean.ctx Minnie.clean.ctx
-    ctx31 clean refAndSamples.clean refAndSamples.ctx
+    ctx31 clean -m 100G --out samples.clean.ctx NA12878.ctx Mickey.ctx Minnie.ctx
+    ctx31 join -m 80G refAndSamples.ctx hg19.ctx samples.clean.ctx
 
 Now we have cortex graphs of the reference and our samples with sequencing error removed.
+
+### Inspecting Graph Coverage
+
+The command `ctx31 clean` has the option of writing out histograms of supernode lengths and coverages with the `--covg-before`, `--covg-after`, `--len-before` and `--len-after` arguments. You can plot the results of these using a pair of scripts bundled with cortex in the `scripts/` directory (requires `R` and R packages `ggplot2` and `gridExtra`):
+
+    R --vanilla --file=scripts/plot-covg-hist.R --args covg.before_cleaning.csv covg.before_cleaning.pdf
+    R --vanilla --file=scripts/plot-covg-hist.R --args covg.after_cleaning.csv covg.after_cleaning.pdf
+    R --vanilla --file=scripts/plot-length-hist.R --args length.before_cleaning.csv length.before_cleaning.pdf
+    R --vanilla --file=scripts/plot-length-hist.R --args length.after_cleaning.csv length.after_cleaning.pdf
 
 <a name="ReadThreading" />
 ## Read Threading
