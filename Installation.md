@@ -18,5 +18,5 @@ Updating
 To get the latest version, run in the ninja-cortex directory:
 
     git pull origin master
-    cd libs && make update && cd .. && make
+    cd libs && make && cd .. && make
 
