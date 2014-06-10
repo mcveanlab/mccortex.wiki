@@ -54,6 +54,12 @@ Now we have cortex graphs of the reference and our samples with sequencing error
 <a name="ReadThreading" />
 ## Read Threading
 
+Before threading reads through the graph, you must run `inferedges`:
+
+    ctx31 inferedges -m 50G in.ctx
+
+This edits `in.ctx` to add missing edges between kmers. Later steps assume all edges between kmers already exist.
+
 Thread reads through the graph to assist in assembly, generating file `refAndSamples.ctp`:
 
     ctx31 thread -m 80G \
