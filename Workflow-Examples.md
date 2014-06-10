@@ -5,7 +5,7 @@
 - [Read Threading](#ReadThreading)
 - [Merge Paths](#MergePaths)
 - [Call Variants](#CallVariants)
-- [Compare to a reference](#CallBreakpoints)
+- [Compare to a Reference](#CallBreakpoints)
 - [Assemble Contigs](#AssembleContigs)
 - [Filter Subgraph](#FilterSubgraph)
 - [Filter Reads](#FilterReads)
@@ -87,7 +87,7 @@ Note: the reference is colour 0 in the above example.
 
 Similar to the `join` command, `pjoin` merges path files.
 
-    ctx31 pjoin refAndNA12878.ctp ref.ctp NA12878.ctp
+    ctx31 pjoin -o refAndNA12878.ctp ref.ctp NA12878.ctp
 
 <a name="CallVariants" />
 ## Calling Variants
@@ -123,6 +123,14 @@ If you have an assembled genome, you can compare your sequenced samples to it to
     ctx31 breakpoints -m 100G --seq hg19.fa --out breakpoints.txt.gz -p PlutoAndGoofy.ctp PlutoAndGoofy.ctx
 
 The breakpoints command identifies where your samples diverge from the reference and rejoin it elsewhere. This could be small regions of clustered SNPs, inversions or translocations.
+
+Results can be plotted on a [Circos](http://circos.ca) plot using a perl script in `scripts/`:
+
+    gzip -dc breakpoints.txt.gz | scripts/make-circos.pl out-dir -
+    cd out-dir
+    circos
+
+Plot appears in `out-dir/circos.png`. 
 
 <a name="AssembleContigs" />
 ## Assemble Contigs
