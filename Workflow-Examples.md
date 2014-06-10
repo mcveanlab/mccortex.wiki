@@ -91,9 +91,9 @@ Similar to the `join` command, `pjoin` merges path files.
 <a name="CallVariants" />
 ## Calling Variants
 
-    ctx31 call -p refAndSamples.ctp refAndSamples.ctx denovo.bubbles.gz
+    ctx31 bubbles -m 100G --out denovo.bubbles.gz --haploid 0 -p refAndSamples.ctp refAndSamples.ctx
 
-Uses the graph and paths (`refAndSamples.ctx`, `refAndSamples.ctp`) to call variants that are saved to the file `denovo.bubbles.gz`
+Uses the graph and paths (`refAndSamples.ctx`, `refAndSamples.ctp`) to call variants that are saved to the file `denovo.bubbles.gz`. We also specify that the first colour is a haploid sample (with `--haploid 0`). This is useful in removing bubbles caused by repeats rather than real variants.
 
     ctx31 unique denovo.bubbles.gz denovo
 
