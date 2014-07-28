@@ -70,15 +70,15 @@ Before threading reads through the graph, you must run `inferedges`:
 
 This edits `in.ctx` to add missing edges between kmers. Later steps assume all edges between kmers already exist.
 
-Thread reads through the graph to assist in assembly, generating file `refAndSamples.ctp`:
+Thread reads through the graph to assist in assembly, generating file `refAndSamples.ctp.gz`:
 
-    ctx31 thread -m 80G --seq2 NA12878.1.fq NA12878.2.fq --out NA12878.ctp refAndSamples.ctx:1
-    ctx31 thread -m 80G --seqi Mickey.bam --out Mickey.ctp refAndSamples.ctx:2
-    ctx31 thread -m 80G --seqi Minnie.sam --out Minnie.ctp refAndSamples.ctx:3
+    ctx31 thread -m 80G --seq2 NA12878.1.fq NA12878.2.fq --out NA12878.ctp.gz refAndSamples.ctx:1
+    ctx31 thread -m 80G --seqi Mickey.bam --out Mickey.ctp.gz refAndSamples.ctx:2
+    ctx31 thread -m 80G --seqi Minnie.sam --out Minnie.ctp.gz refAndSamples.ctx:3
 
-Now the path files `NA12878.ctp`, `Mickey.ctp` and `Minnie.ctp` are ready to be used alongside their respective graphs, e.g.:
+Now the path files `NA12878.ctp.gz`, `Mickey.ctp.gz` and `Minnie.ctp.gz` are ready to be used alongside their respective graphs, e.g.:
 
-    ctx31 contigs -m 100G -p 1:NA12878.ctp -p 2:Mickey.ctp -p 3:Minnie.ctp refAndSamples.ctx
+    ctx31 contigs -m 100G -p 1:NA12878.ctp.gz -p 2:Mickey.ctp.gz -p 3:Minnie.ctp.gz refAndSamples.ctx
 
 Note: the reference is colour 0 in the above example.
 
@@ -87,14 +87,14 @@ Note: the reference is colour 0 in the above example.
 
 Similar to the `join` command, `pjoin` merges path files.
 
-    ctx31 pjoin -o refAndNA12878.ctp ref.ctp NA12878.ctp
+    ctx31 pjoin -o refAndNA12878.ctp.gz ref.ctp.gz NA12878.ctp.gz
 
 <a name="CallVariants" />
 ## Calling Variants
 
-    ctx31 bubbles -m 100G --out denovo.bubbles.gz --haploid 0 -p refAndSamples.ctp refAndSamples.ctx
+    ctx31 bubbles -m 100G --out denovo.bubbles.gz --haploid 0 -p refAndSamples.ctp.gz refAndSamples.ctx
 
-Uses the graph and paths (`refAndSamples.ctx`, `refAndSamples.ctp`) to call variants that are saved to the file `denovo.bubbles.gz`. We also specify that the first colour is a haploid sample (with `--haploid 0`). This is useful in removing bubbles caused by repeats rather than real variants.
+Uses the graph and paths (`refAndSamples.ctx`, `refAndSamples.ctp.gz`) to call variants that are saved to the file `denovo.bubbles.gz`. We also specify that the first colour is a haploid sample (with `--haploid 0`). This is useful in removing bubbles caused by repeats rather than real variants.
 
     ctx31 unique denovo.bubbles.gz denovo
 
@@ -120,7 +120,7 @@ This generates a VCF of sites. Genotyping variants is not yet implemented.
 
 If you have an assembled genome, you can compare your sequenced samples to it to identify large variants and re-arrangements:
 
-    ctx31 breakpoints -m 100G --seq hg19.fa --out breakpoints.txt.gz -p PlutoAndGoofy.ctp PlutoAndGoofy.ctx
+    ctx31 breakpoints -m 100G --seq hg19.fa --out breakpoints.txt.gz -p PlutoAndGoofy.ctp.gz PlutoAndGoofy.ctx
 
 The breakpoints command identifies where your samples diverge from the reference and rejoin it elsewhere. This could be small regions of clustered SNPs, inversions or translocations.
 
@@ -137,7 +137,7 @@ Plot appears in `out-dir/circos.png`.
 
 Pull out contigs from an individual in a population.  Fills in low coverage gaps in sequence from the population if unconfounded.
 
-    ctx31 contigs -p refAndSamples.ctp --colour 1 --ncontigs 1000 --print --out refAndSamples.contigs.fa refAndSamples.ctx
+    ctx31 contigs -p refAndSamples.ctp.gz --colour 1 --ncontigs 1000 --print --out refAndSamples.contigs.fa refAndSamples.ctx
 
 Specify how many contigs you want with `--ncontigs 1000`. 
 
@@ -181,5 +181,4 @@ You can generate a plot of a de Bruijn graph straight from sequence files using 
     ./scripts/seq2pdf.sh --simplify 3 <(echo ACAACACGT) <(echo CCACACAA) > out.pdf
 
 Usage is: `./scripts/seq2pdf.sh [--simplify] <kmer> <file1> [file2] > out.pdf`.  Files can be of types FASTA, FASTQ, SAM, BAM, TXT or even gzipped. Requires graphviz.
-
 
