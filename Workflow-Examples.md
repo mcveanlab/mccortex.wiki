@@ -52,7 +52,7 @@ B) Alternatively merge uncleaned samples then clean on the population (multiple 
 
 Now we have cortex graphs of the reference and our samples with sequencing error removed.
 
-### Inspecting Graph Coverage
+### Plot Coverage Distribution
 
 The command `ctx31 clean` has the option of writing out histograms of supernode lengths and coverages with the `--covg-before`, `--covg-after`, `--len-before` and `--len-after` arguments. You can plot the results of these using a pair of scripts bundled with cortex in the `scripts/` directory (requires `R` and R packages `ggplot2` and `gridExtra`):
 
@@ -137,11 +137,9 @@ Plot appears in `out-dir/circos.png`.
 
 Pull out contigs from an individual in a population.  Fills in low coverage gaps in sequence from the population if unconfounded.
 
-    ctx31 contigs -p refAndSamples.ctp.gz --colour 1 --ncontigs 1000 --print --out refAndSamples.contigs.fa refAndSamples.ctx
+    ctx31 contigs -p refAndSamples.ctp.gz --colour 1 --out refAndSamples.contigs.fa refAndSamples.ctx
 
-Specify how many contigs you want with `--ncontigs 1000`. 
-
-The `contigs` command uses random kmers to seed contigs, therefore it prints duplicates contigs and some contigs that are substrings of others. To remove duplicate contigs you can use the `rmsubstr` command:
+The `contigs` command uses random kmers to seed contigs, therefore it may print duplicate contigs and some contigs that are substrings of others. To remove duplicate contigs you can use the `rmsubstr` command:
 
     ctx31 rmsubstr -m 10G --out refAndSamples.contigs.rmdup.fa refAndSamples.contigs.fa
 
