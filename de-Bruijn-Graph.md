@@ -8,8 +8,10 @@ which has two nodes (`ACCAT`,`CCATC`) and one edge between them. Traversing this
 
 Each node in the McCortex de Bruijn graph represents both the kmer and is reverse complement. We refer to this representation as the [[kmer-key]] (lexically lowest of the two). Nodes can then be traversed with an orientation FORWARD (the kmer-key) or REVERSE (the reverse complement of the kmer-key).
 
-More information on de Bruijn graphs:
-* [[wikipedia|http://en.wikipedia.org/wiki/De_Bruijn_graph]]
-* [[Nature review paper on using de Bruijn graphs in genome assembly|http://www.nature.com/nbt/journal/v29/n11/full/nbt.2023.html]]
-
+### Data structures
 There are various ways to represent a de Bruijn graph in memory, the most obvious being a hash table where the key is the kmer-key. More compact representations have been developed and present different pay offs in speed and required memory.
+
+### More information on de Bruijn graphs:
+* [[wikipedia|http://en.wikipedia.org/wiki/De_Bruijn_graph]]
+* [[Nature review paper|http://www.nature.com/nbt/journal/v29/n11/full/nbt.2023.html]] on using de Bruijn graphs in genome assembly
+
