@@ -1,4 +1,5 @@
 ### Concepts:
+* [[de Bruijn graph]]
 * [[kmer-key]]
 * [[supernode]]
 
