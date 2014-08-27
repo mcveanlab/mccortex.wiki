@@ -3,7 +3,7 @@ Paths are added to kmers to help resolve areas of low complexity in the graph. T
 General Rules:
 --------------
 1. Path information will always occur on a kmer immediately preceding a junction (i.e. in-degree greater than one)
-2. Orientation of path (forward (F) or reverse (R)) is w.r.t. 'kmer key' (the lexically lower of a kmer and its reverse complement)
+2. Orientation of path (forward (F) or reverse (R)) is w.r.t. '[[kmer-key]]' (the lexically lower of a kmer and its reverse complement)
 3. If a path starts at kmer A and ends at kmer B, there exists a path on kmer B that goes from B to A
 
 Rule 1 may also be re-written in terms of [[supernodes|supernode]] as:
