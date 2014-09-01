@@ -8,3 +8,7 @@ General Rules:
 
 Rule 1 may also be re-written in terms of [[supernodes|supernode]] as:
 > Path information may only occur on the first node of a supernode going in the opposite direction, or the last node going in the same direction. When a supernode is only one node long this means the node may have paths going in both directions.
+
+Traversal
+---------
+Given three points in a graph: A,B,C, if we can traverse from B->A and from A->C, then we can traverse from B->C (proof needed).
