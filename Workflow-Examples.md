@@ -143,6 +143,8 @@ The `contigs` command uses random kmers to seed contigs, therefore it may print 
 
     ctx31 rmsubstr -m 10G --out refAndSamples.contigs.rmdup.fa refAndSamples.contigs.fa
 
+More on the [[contig assembly]] page.
+
 <a name="FilterSubgraph" />
 ## Filter A Subgraph
 
