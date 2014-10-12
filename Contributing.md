@@ -1,3 +1,5 @@
+We welcome pull requests and bug reports through GitHub. You may want to submit an issue to discuss large changes first, before implementing them. 
+
 Project Structure
 -----------------
 
