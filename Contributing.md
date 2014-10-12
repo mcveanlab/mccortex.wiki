@@ -1,4 +1,4 @@
-We welcome pull requests and bug reports through GitHub. You may want to submit an issue to discuss large changes first, before implementing them. 
+We welcome pull requests and bug reports through GitHub. You may want to submit an issue to discuss large changes first, before implementing them. If you do add code, please add your name to the AUTHORS file. Code should compile on mac and linux with clang and gcc without errors or warnings.
 
 Project Structure
 -----------------
@@ -33,7 +33,7 @@ Libraries
 Compiling
 ---------
 
-We turn on as many warnings as possible when compiling. Code should compile in GCC and clang without errors. New files don't have to be added to the Makefile -- they will be automatically detected if you put them in one of the directories listed above.
+We turn on as many warnings as possible when compiling. Code should compile on both 64 bit mac and linux in GCC and clang without errors. New files don't have to be added to the Makefile -- they will be automatically detected if you put them in one of the directories listed above.
 
 Static Code Analysis
 --------------------
