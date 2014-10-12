@@ -9,5 +9,6 @@ In addition to a confidence score, we also get the reason the contig assembly st
 * FailNoPaths - fork in sample and no paths
 * FailSplitPaths - oldest paths split at fork
 * FailMissingPaths - a fork where one node has no path information
+* HitRepeat - we detected that we were stuck in an infinite loop. Infinite loop detection is probabilistic to improve speed and memory usage, so may be incorrect.
 
 Contig scaffolding is left as an exercise for the reader.
