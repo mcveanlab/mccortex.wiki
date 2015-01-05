@@ -96,9 +96,12 @@ Similar to the `join` command, `pjoin` merges path files.
 
 Uses the graph and paths (`refAndSamples.ctx`, `refAndSamples.ctp.gz`) to call variants that are saved to the file `denovo.bubbles.gz`. We also specify that the first colour is a haploid sample (with `--haploid 0`). This is useful in removing bubbles caused by repeats rather than real variants.
 
-    ctx31 unique denovo.bubbles.gz denovo
 
-Creates files `denovo.vcf` and `denovo.5pflank.fa`.  We then map the putative variant flanks. We can do this with [[stampy|http://www.well.ox.ac.uk/project-stampy]]:
+Next we extract the 5' flanks from the bubble file:
+
+    ./scripts/cortex_print_flanks.sh denovo.bubbles.gz > denovo.5pflank.fa
+
+Creates the file `denovo.5pflank.fa`.  We then map the putative variant flanks to our reference (in this case hg19). We can do this with [[stampy|http://www.well.ox.ac.uk/project-stampy]]:
 
     stampy.py -G hg19 hg19.fa  # create hg19.stidx
     stampy.py -g hg19 -H hg19  # create hg19.sthash
@@ -111,7 +114,7 @@ or [[BWA|http://bio-bwa.sourceforge.net]]:
 
 Then we align the alleles to the reference and generate a VCF
 
-    ctx31 place denovo.vcf denovo.sam hg19.fa > denovo.placed.vcf
+    ctx31 calls2vcf -F denovo.5pflank.sam -o denovo.vcf bubbles.txt.gz hg19.fa
 
 This generates a VCF of sites. Genotyping variants is not yet implemented.
 
@@ -123,6 +126,10 @@ If you have an assembled genome, you can compare your sequenced samples to it to
     ctx31 breakpoints -m 100G --seq hg19.fa --out breakpoints.txt.gz -p PlutoAndGoofy.ctp.gz PlutoAndGoofy.ctx
 
 The breakpoints command identifies where your samples diverge from the reference and rejoin it elsewhere. This could be small regions of clustered SNPs, inversions or translocations.
+
+We can generate a VCF of small events using `calls2vcf`:
+
+    ctx31 calls2vcf -o breakpoints.vcf breakpoints.txt.gz hg19.fa
 
 Results can be plotted on a [Circos](http://circos.ca) plot using a perl script in `scripts/`:
 
