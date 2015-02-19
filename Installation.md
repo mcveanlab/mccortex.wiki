@@ -14,6 +14,20 @@ Valid MAXK values are 31+32n where n is >= 0. As a short hand to compile at mult
 
     ./scripts/multik-build.sh
 
+Dependencies
+------------
+
+Most dependencies are fetched automatically by Make. Before you start compilation you will need:
+* Make
+* git
+* C compiler (e.g. gcc/clang)
+* C++ compiler (e.g. g++)
+* zlib (a very common compression library)
+* perl
+
+The optional perl scripts require the [JSON Module](http://search.cpan.org/~makamaka/JSON-2.90/lib/JSON.pm). Install with cpanm with: `cpanm JSON` or with apt-get: `sudo apt-get install libjson-pp-perl`
+
+
 Updating
 --------
 
