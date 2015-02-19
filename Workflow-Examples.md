@@ -3,7 +3,8 @@
 - [Merge Graphs](#MergeGraphs)
 - [Error Cleaning](#ErrorCleaning)
 - [Read Threading](#ReadThreading)
-- [Merge Paths](#MergePaths)
+- [Link Cleaning](#LinkCleaning)
+- [Merge Links](#MergeLinks)
 - [Call Variants](#CallVariants)
 - [Compare to a Reference](#CallBreakpoints)
 - [Assemble Contigs](#AssembleContigs)
@@ -64,6 +65,8 @@ The command `ctx31 clean` has the option of writing out histograms of supernode 
 <a name="ReadThreading" />
 ## Read Threading
 
+Read threading aligns reads against the graph and generates graph `links' which store long range connectivity information. This is per-sample information (each sample has its own set of links).
+
 Before threading reads through the graph, you must run `inferedges`:
 
     ctx31 inferedges -m 50G in.ctx
@@ -76,16 +79,33 @@ Thread reads through the graph to assist in assembly, generating file `refAndSam
     ctx31 thread -m 80G --seqi Mickey.bam --out Mickey.ctp.gz refAndSamples.ctx:2
     ctx31 thread -m 80G --seqi Minnie.sam --out Minnie.ctp.gz refAndSamples.ctx:3
 
-Now the path files `NA12878.ctp.gz`, `Mickey.ctp.gz` and `Minnie.ctp.gz` are ready to be used alongside their respective graphs, e.g.:
+Now the link files `NA12878.ctp.gz`, `Mickey.ctp.gz` and `Minnie.ctp.gz` are ready to be used alongside their respective graphs, e.g.:
 
     ctx31 contigs -m 100G -p 1:NA12878.ctp.gz -p 2:Mickey.ctp.gz -p 3:Minnie.ctp.gz refAndSamples.ctx
 
 Note: the reference is colour 0 in the above example.
 
-<a name="MergePaths" />
-## Merge Path Files
+<a name="LinkCleaning" />
+## Link Cleaning
 
-Similar to the `join` command, `pjoin` merges path files.
+Once a set of links have been generated, we need to remove links due to sequencing error. 
+
+    # In this example k=31
+    # First generate two CSV files using up to 1000 kmers: links.raw.effcovg.csv links.raw.list.csv
+    ./scripts/cortex_links.pl list --limit 1000 <(gzip -fcd links.raw.ctp.gz) links.raw.effcovg.csv links.raw.list.csv
+    # Use links.raw.list.csv to pick a cleaning threshold (k=31)
+    R --slave --vanilla --quiet -f ./scripts/R/make_link_cutoffs.R --args 31 links.raw.list.csv > links.cleaning.txt
+    # Fetch threshold from the output
+    thresh=$(tail -1 links.cleaning.txt)
+    # Clean the links and write them to links.clean.ctp.gz
+    ./scripts/cortex_links.pl clean <(gzip -fcd links.raw.ctp.gz) $thresh | gzip -c) > links.clean.ctp.gz
+
+Cleaning links also removes redundant links. Combined with removing rare links, this reduces the memory required to store graph connectivity.
+
+<a name="MergeLinks" />
+## Merge Link Files
+
+Similar to the `join` command, `pjoin` merges link files.
 
     ctx31 pjoin -o refAndNA12878.ctp.gz ref.ctp.gz NA12878.ctp.gz
 
@@ -94,7 +114,7 @@ Similar to the `join` command, `pjoin` merges path files.
 
     ctx31 bubbles -m 100G --out denovo.bubbles.gz --haploid 0 -p refAndSamples.ctp.gz refAndSamples.ctx
 
-Uses the graph and paths (`refAndSamples.ctx`, `refAndSamples.ctp.gz`) to call variants that are saved to the file `denovo.bubbles.gz`. We also specify that the first colour is a haploid sample (with `--haploid 0`). This is useful in removing bubbles caused by repeats rather than real variants.
+Uses the graph and links (`refAndSamples.ctx`, `refAndSamples.ctp.gz`) to call variants that are saved to the file `denovo.bubbles.gz`. We also specify that the first colour is a haploid sample (with `--haploid 0`). This is useful in removing bubbles caused by repeats rather than real variants.
 
 
 Next we extract the 5' flanks from the bubble file:
@@ -188,4 +208,3 @@ You can generate a plot of a de Bruijn graph straight from sequence files using 
     ./scripts/seq2pdf.sh --simplify 3 <(echo ACAACACGT) <(echo CCACACAA) > out.pdf
 
 Usage is: `./scripts/seq2pdf.sh [--simplify] <kmer> <file1> [file2] > out.pdf`.  Files can be of types FASTA, FASTQ, SAM, BAM, TXT or even gzipped. Requires graphviz.
-
