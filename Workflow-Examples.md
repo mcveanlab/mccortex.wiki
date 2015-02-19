@@ -7,6 +7,7 @@
 - [Merge Links](#MergeLinks)
 - [Call Variants](#CallVariants)
 - [Compare to a Reference](#CallBreakpoints)
+- [Post processing a VCF](#CleanupVCF)
 - [Assemble Contigs](#AssembleContigs)
 - [Filter Subgraph](#FilterSubgraph)
 - [Filter Reads](#FilterReads)
@@ -136,7 +137,7 @@ Then we align the alleles to the reference and generate a VCF
 
     ctx31 calls2vcf -F denovo.5pflank.sam -o denovo.vcf bubbles.txt.gz hg19.fa
 
-This generates a VCF of sites. Genotyping variants is not yet implemented.
+This generates a VCF of sites. Genotyping variants is not yet implemented. See the [VCF post processing](#CleanupVCF) section to sort, remove duplicates, index and clean up your VCF.
 
 <a name="CallBreakpoints" />
 ## Compare to a Reference
@@ -151,6 +152,8 @@ We can generate a VCF of small events using `calls2vcf`:
 
     ctx31 calls2vcf -o breakpoints.vcf breakpoints.txt.gz hg19.fa
 
+See the [VCF post processing](#CleanupVCF) section to sort, remove duplicates, index and clean up your VCF.
+
 Results can be plotted on a [Circos](http://circos.ca) plot using a perl script in `scripts/`:
 
     gzip -dc breakpoints.txt.gz | scripts/make-circos.pl out-dir -
@@ -158,6 +161,17 @@ Results can be plotted on a [Circos](http://circos.ca) plot using a perl script 
     circos
 
 Plot appears in `out-dir/circos.png`. 
+
+<a name="CleanupVCF" />
+## Post processing a VCF
+
+Once you have called variants with the [Bubble Caller](#CallVariants) or the [Breakpoint Caller](#CallBreakpoints), you are left with an unsorted VCF `calls.raw.vcf`. Our proposed post-processing sorts, removes duplicates, renames variants, compresses and indexes the VCF:
+
+    ./scripts/bash/vcf-sort calls.raw.vcf > calls.sorted.vcf
+    bcftools norm --remove-duplicates --fasta-ref ref.fa --multiallelics +both $< | \
+      ./scripts/bash/vcf-rename > calls.norm.vcf
+    bgzip calls.norm.vcf
+    bcftools index calls.norm.vcf.gz
 
 <a name="AssembleContigs" />
 ## Assemble Contigs
