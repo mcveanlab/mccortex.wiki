@@ -10,7 +10,9 @@ The command `ctx31` handles kmer sizes 3-31. To compile for larger values of `k`
 
     make MAXK=63
 
-Valid MAXK values are 31+32n where n is >= 0.
+Valid MAXK values are 31+32n where n is >= 0. As a short hand to compile at multiple kmer values, you can run the script:
+
+    ./scripts/multik-build.sh
 
 Updating
 --------
