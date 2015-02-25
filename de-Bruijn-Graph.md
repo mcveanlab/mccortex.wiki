@@ -1,4 +1,4 @@
-The core data structure of McCortex is a **de Bruijn Graph**, which is a graph where nodes are kmers (words of length `k`) and edges exist between all kmers which overlap by `k-1` characters. `k` is fixed for any given graph. The kmers in genome assembly use `bases` (i.e. the DNA letters A,C,G,T).
+The core data structure of McCortex is a **de Bruijn Graph**, which is a graph where nodes are kmers (words of length `k`) and edges exist between all kmers which overlap by `k-1` characters. Kmer size `k` is fixed for any given graph (more on [[kmer size]]). The kmers in genome assembly use `bases` (i.e. the DNA letters A,C,G,T).
 
 An example with `k=5`:
 
