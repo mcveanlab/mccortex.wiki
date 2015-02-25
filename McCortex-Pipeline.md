@@ -1,0 +1,71 @@
+# McCortex Pipeline
+
+To generate a Makefile:
+
+    scripts/make-pipeline.pl [-r hg19.fa] <list-of-kmers> <out-dir> <samples.txt> > my_job_script.mk
+
+`<list-of-kmers>` may be:
+* a single kmer size e.g. '31'
+* a comma separated list of kmer sizes e.g. '31,41'
+* a first and last kmer size with a step size (`first:last:step`): e.g. '29:41:4' => 29,33,37,41
+
+Remember kmer sizes must be **odd** numbers. Results from various kmer sizes are merged. More on choosing a [[kmer size]].
+
+Examples `samples.txt` file:
+
+    # Comment line start with a #
+    # Columns are tab or space separated
+    # file lists are comma separated
+    # <sample-name> <single-ended-reads> <paired-end-reads> <interleaved-files>
+    Benjamin	ben.fa.gz,ben.fq	.	.
+    Jerry	.	jerry.1.fq.gz:jerry.2.fq.gz	.
+
+Notes:
+* **Sample Name**: This is used as an identifier throughout the processing. May use the characters `a-z0-9_-.`.
+* **File lists**: each column should contain a comma-separated list of files to use or a `.` to signify an empty list.
+* **Paired-end files**: paired read files are separated by a colon `:` e.g. `A.1.fq:A.2.fq,B.1.fq:B.2.fq`
+* **Interleaved files**: these are files where paired-end reads come one after the other (e.g. a name-sorted bam).
+
+
+## Using the Makefile
+
+To run your pipeline you need to pass two options, `CTXDIR` the path to McCortex directory and `MEM` the maximum amount of memory to use:
+
+    make -f my_job_script.mk CTXDIR=~/bin/mccortex MEM=120G
+
+`MEM` is used as a guide and usage may be slightly above the given value. To be save, pass a value lower than your machine limit. 
+
+If at some point your job fails, the last line of the output before the error will show the job that died. This line will include a log file (e.g. `<some command> >& <outdir>/k31/graphs/ben.raw.ctx.log`). The log file will include the error that caused the pipeline to stop. Once you have fixed the issues, you can resume the job with the same command. It will continue from the point it stopped - magic!
+
+List the commands still to be run:
+
+    make -f my_job_script.mk --dry-run <options>
+
+List all the commands in this pipeline (including those already run):
+
+    make -f my_job_script.mk --dry-run --always <options>
+
+You can run multiple jobs in parallel using the `make` command line option `--jobs=<N>`. Remember that if you use this option maximum memory usage will be `<N> * <MEM>`.
+
+
+## Where's my VCF?
+
+Results can be found in `<outdir>/vcfs/`. There is one VCF for results found with the bubble caller and another for results from the breakpoint caller.
+
+
+## Example
+
+Below is a simple example, with two samples (NA12878 and NA12880). McCortex directory is `~/bin/mccortex/` and we are using kmer sizes `27,31,51` with reference `/data/references/hg19.fa`:
+
+    echo "NA12878 NA12878_unpaired.fq.gz NA12878_1.fq.gz:NA12878_2.fq.gz ." > samples.txt
+    echo "NA12880 NA12880_unpaired.fq.gz NA12880_1.fq.gz:NA12880_2.fq.gz ." >> samples.txt
+    ~/bin/mccortex/scripts/make-pipeline.pl -r /data/references/hg19.fa 27,31,51 mccortex_job > job.mk
+    make -f job.mk CTXDIR=~/bin/mccortex MEM=300G
+
+Results are now in `mccortex_job/vcfs/bubbles.k27.k31.k51.vcf.gz` and `mccortex_job/vcfs/breakpoints.k27.k31.k51.vcf.gz`
+
+## Final Notes
+
+**Warning:** if you modify cortex graph files or link files and re-run your Makefile, it will re-generate the VCFs. This is because it detects that a dependency (the input files for variant calling) have changed. However it is ok to delete (rather than modify) input and intermediate files without triggering a re-run.
+
+Once the graph files have been cleaned to remove sequencing error, you can delete the raw graph files if you wish to free up disk space. This will not interfere with the running job or any re-started jobs. The same applies to raw link files once link cleaning has finished. These files are found in `<outdir>/k<K>/graphs/<sampleid>.raw.ctx` and `<outdir>/k<K>/links/<sampleid>.raw.ctp.gz`.
