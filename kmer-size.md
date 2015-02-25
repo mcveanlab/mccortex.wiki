@@ -1,6 +1,6 @@
 # Kmer Size
 
-kmer size (`k`) is the only parameter of a de Bruijn graph. It specifies the number of bases stored in each node.
+kmer size (`k`) is the only parameter of a [[de Bruijn graph]]. It specifies the number of bases stored in each node.
 
 `CGGATGGTGA` with `k=9`:
 
