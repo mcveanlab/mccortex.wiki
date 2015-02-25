@@ -1,5 +1,6 @@
 ### Table of Contents
-- [Graph Construction](#BuildGraph)  
+- [Automatically Running](#AutomaticallyRunning)
+- [Graph Construction](#BuildGraph)
 - [Merge Graphs](#MergeGraphs)
 - [Error Cleaning](#ErrorCleaning)
 - [Read Threading](#ReadThreading)
@@ -12,6 +13,11 @@
 - [Filter Subgraph](#FilterSubgraph)
 - [Filter Reads](#FilterReads)
 - [Plot Graph](#PlotGraph)
+
+<a name="AutomaticallyRunning"/>
+## Automatically Running McCortex Pipeline
+
+This is the fastest way to use McCortex to go from sequence files to VCFs. It runs with the most common settings and you only need to run two commands. You need to create a text file listing your samples and their input sequences files (any mix of SAM/BAM/FASTA/FASTQ or gzipped FASTA/FASTQ is ok). Then give this file to `scripts/make-pipeline.pl`, along with a reference if you have one. Read more about the [[McCortex Pipeline]]. Otherwise the sections below will walk you through the individual steps to use McCortex.
 
 <a name="BuildGraph"/>
 ## Graph Construction
