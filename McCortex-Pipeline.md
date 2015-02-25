@@ -1,5 +1,7 @@
 # McCortex Pipeline
 
+The `scripts/make-pipeline.pl` script makes it simple to quickly generate a script to run all the steps to go from sequence files to VCF files. Sequence files may be in any of SAM,BAM,FASTA,FASTQ or gzipped FASTA/FASTQ formats. First the script generates a `Makefile`. You then run this makefile with the `make` command which generates your result VCFs. 
+
 To generate a Makefile:
 
     scripts/make-pipeline.pl [-r hg19.fa] <list-of-kmers> <out-dir> <samples.txt> > my_job_script.mk
@@ -11,7 +13,7 @@ To generate a Makefile:
 
 Remember kmer sizes must be **odd** numbers. Results from various kmer sizes are merged. More on choosing a [[kmer size]].
 
-Examples `samples.txt` file:
+Example `samples.txt` file:
 
     # Comment line start with a #
     # Columns are tab or space separated
@@ -27,7 +29,7 @@ Notes:
 * **Interleaved files**: these are files where paired-end reads come one after the other (e.g. a name-sorted bam).
 
 
-## Using the Makefile
+## Running the Makefile
 
 To run your pipeline you need to pass two options, `CTXDIR` the path to McCortex directory and `MEM` the maximum amount of memory to use:
 
