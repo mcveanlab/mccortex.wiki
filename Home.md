@@ -1,6 +1,8 @@
 Welcome to the McCortex wiki!
 
-Check out [[Installation]] and [[Workflow Examples]]. More information in the [[Glossary]] and on [[file formats]].
+McCortex is a genome assembler and variant caller. It has a rich set of features for representing and manipulating genomes as graphs, correcting reads, generating haploid assemblies and calling variants. It can run with and without a reference genome. It is a re-write of the original Cortex Assembler. 
+
+Check out [[Installation]], [[Workflow Examples]] and running the [[McCortex Pipeline]]. More information in the [[Glossary]] and on [[file formats]].
 
 If you find a bug, please submit it as an [[Issue|https://github.com/noporpoise/ninja-cortex/issues]] on github.
 
