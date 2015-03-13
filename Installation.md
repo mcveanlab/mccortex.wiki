@@ -20,6 +20,7 @@ Dependencies
 Most dependencies are fetched automatically by Make. Before you start compilation you will need:
 * Make
 * git
+* bash
 * C compiler (e.g. gcc/clang)
 * C++ compiler (e.g. g++)
 * zlib (a very common compression library)
@@ -33,6 +34,4 @@ Updating
 
 To get the latest version, run in the ninja-cortex directory:
 
-    git pull origin master
-    cd libs && make && cd .. && make
-
+    ./scripts/update.sh
