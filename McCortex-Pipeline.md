@@ -1,7 +1,15 @@
 # McCortex Pipeline
 
+- [Setup](#Setup)
+- [Running](#Running)
+- [Example](#Example)
+- [Results](#Results)
+- [Final notes](#Notes)
+
 The `scripts/make-pipeline.pl` script makes it simple to quickly generate a script to run all the steps to go from sequence files to VCF files and sample assemblies. Sequence files may be in any of SAM,BAM,FASTA,FASTQ or gzipped FASTA/FASTQ formats. First the script generates a `Makefile`. You then run this makefile with the `make` command which generates your result VCFs. 
 
+<a name="Setup"/>
+## Setup
 To generate a Makefile:
 
     scripts/make-pipeline.pl [-r hg19.fa] <list-of-kmers> <out-dir> <samples.txt> > my_job_script.mk
@@ -28,14 +36,27 @@ Notes:
 * **Paired-end files**: paired read files are separated by a colon `:` e.g. `A.1.fq:A.2.fq,B.1.fq:B.2.fq`
 * **Interleaved files**: these are files where paired-end reads come one after the other (e.g. a name-sorted bam).
 
-
+<a name="Running"/>
 ## Running the Makefile
 
 To run your pipeline you need to pass two options, `CTXDIR` the path to McCortex directory and `MEM` the maximum amount of memory to use:
 
-    make -f my_job_script.mk CTXDIR=~/bin/mccortex MEM=120G
+    make -f my_job_script.mk CTXDIR=~/bin/mccortex MEM=120G [optional-target]
 
 `MEM` is used as a guide and usage may be slightly above the given value. To be save, pass a value lower than your machine limit. 
+
+You can specify what you would like to run by adding a target to the end the command:
+* `graphs` - build and clean graphs
+* `links` - build and clean links
+* `bubbles` - make bubble calls (default if no target given and no reference)
+* `breakpoints` - make breakpoint calls
+* `bubblevcf` - make bubble VCF
+* `breakpointvcf` - make breakpoint VCF
+* `vcfs` - make all VCF files including union (default if no target given with a reference)
+* `contigs` - assemble contigs for each sample
+* `<outdir>/k<k>/contigs/<sample>.rmdup.fa.gz` to assemble contigs for a given sample and kmer-size
+
+By default if no target is given, `bubbles` is run if there is no reference and `vcfs` if there is. 
 
 If at some point your job fails, the last line of the output before the error will show the job that died. This line will include a log file (e.g. `<some command> >& <outdir>/k31/graphs/ben.raw.ctx.log`). The log file will include the error that caused the pipeline to stop. Once you have fixed the issues, you can resume the job with the same command. It will continue from the point it stopped - magic!
 
@@ -49,12 +70,14 @@ List all the commands in this pipeline (including those already run):
 
 You can run multiple jobs in parallel using the `make` command line option `--jobs=<N>`. Remember that if you use this option maximum memory usage will be `<N> * <MEM>`.
 
+<a name="Results"/>
+## Where are my results?
 
-## Where's my VCF?
+VCF results can be found in `<outdir>/vcfs/`. There is one VCF for results found with the bubble caller and another for results from the breakpoint caller e.g. `outdir/vcfs/breakpoints.k29.k31.vcf.gz`, `outdir/vcfs/bubbles.k29.k31.vcf.gz`.
 
-Results can be found in `<outdir>/vcfs/`. There is one VCF for results found with the bubble caller and another for results from the breakpoint caller.
+Individual sample assemblies can be found at: `<outdir>/k<K>/contigs/<sample>.rmdup.fa.gz`. 
 
-
+<a name="Example"/>
 ## Example
 
 Below is a simple example, with two samples (NA12878 and NA12880). McCortex directory is `~/bin/mccortex/` and we are using kmer sizes `27,31,51` with reference `/data/references/hg19.fa`:
@@ -66,6 +89,7 @@ Below is a simple example, with two samples (NA12878 and NA12880). McCortex dire
 
 Results are now in `mccortex_job/vcfs/bubbles.k27.k31.k51.vcf.gz` and `mccortex_job/vcfs/breakpoints.k27.k31.k51.vcf.gz`
 
+<a name="Notes"/>
 ## Final Notes
 
 **Warning:** if you modify cortex graph files or link files and re-run your Makefile, it will re-generate the VCFs. This is because it detects that a dependency (the input files for variant calling) have changed. However it is ok to delete (rather than modify) input and intermediate files without triggering a re-run.
