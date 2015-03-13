@@ -1,6 +1,6 @@
 # McCortex Pipeline
 
-The `scripts/make-pipeline.pl` script makes it simple to quickly generate a script to run all the steps to go from sequence files to VCF files. Sequence files may be in any of SAM,BAM,FASTA,FASTQ or gzipped FASTA/FASTQ formats. First the script generates a `Makefile`. You then run this makefile with the `make` command which generates your result VCFs. 
+The `scripts/make-pipeline.pl` script makes it simple to quickly generate a script to run all the steps to go from sequence files to VCF files and sample assemblies. Sequence files may be in any of SAM,BAM,FASTA,FASTQ or gzipped FASTA/FASTQ formats. First the script generates a `Makefile`. You then run this makefile with the `make` command which generates your result VCFs. 
 
 To generate a Makefile:
 
