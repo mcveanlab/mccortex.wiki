@@ -95,17 +95,11 @@ Note: the reference is colour 0 in the above example.
 <a name="LinkCleaning" />
 ## Link Cleaning
 
-Once a set of links have been generated, we need to remove links due to sequencing error. 
+Once a set of links have been generated, we need to remove links due to sequencing error. This is done in two steps: first we use the first 1,000 kmers (with links) to pick a cleaning threshold, then we use the cleaning threshold to create a cleaned set of links.
 
-    # In this example k=31
-    # First generate two CSV files using up to 1000 kmers: links.raw.effcovg.csv links.raw.list.csv
-    ./scripts/cortex_links.pl list --limit 1000 <(gzip -fcd links.raw.ctp.gz) links.raw.effcovg.csv links.raw.list.csv
-    # Use links.raw.list.csv to pick a cleaning threshold (k=31)
-    R --slave --vanilla --quiet -f ./scripts/R/make_link_cutoffs.R --args 31 links.raw.list.csv > links.cleaning.txt
-    # Fetch threshold from the output
-    thresh=$(tail -1 links.cleaning.txt)
-    # Clean the links and write them to links.clean.ctp.gz
-    ./scripts/cortex_links.pl clean <(gzip -fcd links.raw.ctp.gz) $thresh | gzip -c) > links.clean.ctp.gz
+    ctx31 links -T 0.001 -L 1000 graph.raw.ctp.gz 2> links.log
+    LINK_THRESH=`grep 'suggested_cutoffs=' links.log | grep -oE '[0-9,]+$'`
+    ctx31 links --clean $LINK_THRESH --out graph.clean.ctp.gz graph.raw.ctp.gz
 
 Cleaning links also removes redundant links. Combined with removing rare links, this reduces the memory required to store graph connectivity.
 
