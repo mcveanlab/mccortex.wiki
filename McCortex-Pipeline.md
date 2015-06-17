@@ -36,6 +36,18 @@ Notes:
 * **Paired-end files**: paired read files are separated by a colon `:` e.g. `A.1.fq:A.2.fq,B.1.fq:B.2.fq`
 * **Interleaved files**: these are files where paired-end reads come one after the other (e.g. a name-sorted bam).
 
+You can edit your pipeline Makefile to set some run time parameters. 
+
+### Fragment size parameters
+
+McCortex cannot handle paired-end reads whose ends overlap. There are several good programs that already exist to merge overlapping read pairs such as: [PEAR](http://sco.h-its.org/exelixis/web/software/pear/) and [FLASH](http://ccb.jhu.edu/software/FLASH/). Use one of these to merge your paired end reads into single reads before calling McCortex.
+
+If McCortex knows the fragment size it can use this to remove erroneous links in the read threading step. You can pass this by editing the following line in your pipeline Makefile:
+
+    THREAD_ARGS=--min-frag-len 150 --max-frag-len 1000 ...
+
+For a fragment size of e.g. 600, the values min=400 and max=800 should be suitable. 
+
 <a name="Running"/>
 ## Running the Makefile
 
