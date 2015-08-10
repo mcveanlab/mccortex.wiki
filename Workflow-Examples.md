@@ -1,6 +1,7 @@
 ### Table of Contents
 - [Automatically Running](#AutomaticallyRunning)
 - [Graph Construction](#BuildGraph)
+- [GFA Output](#GFAOutput)
 - [Merge Graphs](#MergeGraphs)
 - [Error Cleaning](#ErrorCleaning)
 - [Read Threading](#ReadThreading)
@@ -31,6 +32,13 @@ Construct graphs for three samples (using 70GB ram):
 Construct graph for the reference (hg19)
 
     ctx31 build -m 70G -k 31 --sample hg19 --seq hg19.fa.gz hg19.ctx
+
+<a name="GFAOutput"/>
+## Graphical Fragment Assembly (GFA) representaiton
+
+Generate a GFA representation of the unitig graph with:
+
+    ctx31 unitigs --gfa graph.ctx > graph.gfa
 
 <a name="MergeGraphs"/>
 ## Merging Graphs
