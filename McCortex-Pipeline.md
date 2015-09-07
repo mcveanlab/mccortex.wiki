@@ -14,6 +14,7 @@ To generate a Makefile:
 
     scripts/make-pipeline.pl [-r hg19.fa] <list-of-kmers> <out-dir> <samples.txt> > my_job_script.mk
 
+### Kmer size
 `<list-of-kmers>` may be:
 * a single kmer size e.g. '31'
 * a comma separated list of kmer sizes e.g. '31,41'
@@ -21,6 +22,7 @@ To generate a Makefile:
 
 Remember kmer sizes must be **odd** numbers. Results from various kmer sizes are merged. More on choosing a [[kmer size]].
 
+### Specifying samples
 Example `samples.txt` file:
 
     # Comment line start with a #
@@ -36,7 +38,14 @@ Notes:
 * **Paired-end files**: paired read files are separated by a colon `:` e.g. `A.1.fq:A.2.fq,B.1.fq:B.2.fq`
 * **Interleaved files**: these are files where paired-end reads come one after the other (e.g. a name-sorted bam).
 
-You can edit your pipeline Makefile to set some run time parameters. 
+### Reference
+
+The reference must be compressed with `bgzip` to run the final VCF finishing steps with `bcftools`. This is a requirement of `bcftools`. To do this:
+
+    # If compressed with gzip then uncompress first:
+    gzip -d <ref.fa.gz>
+    # Then:
+    mccortex/libs/htslib/bgzip <ref.fa>
 
 ### Fragment size parameters
 
@@ -47,6 +56,8 @@ If McCortex knows the fragment size it can use this to remove erroneous links in
     THREAD_ARGS=--min-frag-len 150 --max-frag-len 1000 ...
 
 For a fragment size of e.g. 600, the values min=400 and max=800 should be suitable. 
+
+You can edit your pipeline Makefile to set additional run time parameters. 
 
 <a name="Running"/>
 ## Running the Makefile
