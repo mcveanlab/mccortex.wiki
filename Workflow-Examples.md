@@ -3,9 +3,9 @@
 - [Graph Construction](#BuildGraph)
 - [GFA Output](#GFAOutput)
 - [Merge Graphs](#MergeGraphs)
-- [Error Cleaning](#ErrorCleaning)
+- [Kmer Error Cleaning](#KmerErrorCleaning)
 - [Read Threading](#ReadThreading)
-- [Link Cleaning](#LinkCleaning)
+- [Link Error Cleaning](#LinkErrorCleaning)
 - [Merge Links](#MergeLinks)
 - [Call Variants](#CallVariants)
 - [Compare to a Reference](#CallBreakpoints)
@@ -47,8 +47,8 @@ Merge multiple graphs together. Graphs are kept as separate colours unless the `
 
     ctx31 join --out refAndSamples.ctx NA12878.ctx Mickey.ctx Minnie.ctx
 
-<a name="ErrorCleaning"/>
-## Error Cleaning
+<a name="KmerErrorCleaning"/>
+## Kmer Error Cleaning
 There are two options here depending on sequence coverage.
 
 A) 'Clean' graphs to remove sequencing error (per sample, for high coverage samples):
@@ -105,8 +105,8 @@ Now the link files `NA12878.ctp.gz`, `Mickey.ctp.gz` and `Minnie.ctp.gz` are rea
 
 Note: the reference is colour 0 in the above example.
 
-<a name="LinkCleaning" />
-## Link Cleaning
+<a name="LinkErrorCleaning" />
+## Link Error Cleaning
 
 Once a set of links have been generated, we need to remove links due to sequencing error. This is done in two steps: first we use the first 1,000 kmers (with links) to pick a cleaning threshold, then we use the cleaning threshold to create a cleaned set of links.
 
