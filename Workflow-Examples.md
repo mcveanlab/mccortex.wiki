@@ -53,20 +53,25 @@ There are two options here depending on sequence coverage.
 
 A) 'Clean' graphs to remove sequencing error (per sample, for high coverage samples):
 
-    ctx31 clean NA12878.clean.ctx NA12878.ctx
-    ctx31 clean Mickey.clean.ctx Mickey.ctx
-    ctx31 clean Minnie.clean.ctx Minnie.ctx
+    ctx31 clean --out NA12878.clean.ctx NA12878.ctx
+    ctx31 clean --out Mickey.clean.ctx Mickey.ctx
+    ctx31 clean --out Minnie.clean.ctx Minnie.ctx
 
 ...then merge graphs into file `refAndSamples.ctx`. Uses 80GB ram:
 
-    ctx31 join -m 80G refAndSamples.clean.ctx hg19.ctx NA12878.clean.ctx Mickey.clean.ctx Minnie.clean.ctx
+    ctx31 join -m 80G --out refAndSamples.clean.ctx hg19.ctx NA12878.clean.ctx Mickey.clean.ctx Minnie.clean.ctx
 
 B) Alternatively merge uncleaned samples then clean on the population (multiple low depth samples). Uses 100GB ram:
 
     ctx31 clean -m 100G --out samples.clean.ctx NA12878.ctx Mickey.ctx Minnie.ctx
-    ctx31 join -m 80G refAndSamples.ctx hg19.ctx samples.clean.ctx
+    ctx31 join -m 80G --out refAndSamples.ctx hg19.ctx samples.clean.ctx
 
 Now we have cortex graphs of the reference and our samples with sequencing error removed.
+
+C) Another way to achieve pooled cleaning is to create a graph of kmers you want to keep, and intersect every sample with it. Note `0:` loads each sample into colour `0`:
+
+    ctx31 clean -m 100G --out keep.kmers.ctx 0:NA12878.ctx 0:Mickey.ctx 0:Minnie.ctx
+    ctx31 join -m 100G --out pop.clean.ctx --intersect keep.kmers.ctx NA12878.ctx Mickey.ctx Minnie.ctx
 
 ### Plot Coverage Distribution
 
