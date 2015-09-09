@@ -16,7 +16,7 @@ Response:
 
 Or you can query the server for a random kmer:
 
-     curl localhost:2307/random
+     curl localhost:2306/random
 
 Response:
 
