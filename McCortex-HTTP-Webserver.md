@@ -38,7 +38,7 @@ Bases `{A,C,G,T}` are represented as `{1,2,4,8}` respectively. One character for
 
     [G]CAGTGGCC __               __ AGTGGCCA[A]
                   \_ CAGTGGCCA _/
-    [T]CAGTGGCC __/             \__ AGTGGCCA[T]
+    [T]CAGTGGCC __/             \__ AGTGGCCA[C]
 
 ## Server options:
 * `-C,--coverages`: if set then kmer/link coverages are counts, otherwise they are 0/1 values. Storing coverages requires more memory.
