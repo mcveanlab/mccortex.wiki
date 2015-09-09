@@ -2,7 +2,7 @@ Welcome to the McCortex wiki!
 
 McCortex is a genome assembler and variant caller. It has a rich set of features for representing and manipulating genomes as graphs, correcting reads, generating haploid assemblies and calling variants. It can run with and without a reference genome. It is a re-write of the original Cortex Assembler. 
 
-Check out [[Installation]], [[Workflow Examples]] and running the [[McCortex Pipeline]]. More information in the [[Glossary]] and on [[file formats]].
+Check out [[Installation]], [[Workflow Examples]] and running the [[McCortex Pipeline]]. More information in the [[Glossary]], on [[file formats]] and the [[McCortex webserver|McCortex-HTTP-Webserver]].
 
 If you find a bug, please submit it as an [[Issue|https://github.com/mcveanlab/mccortex/issues]] on github.
 
