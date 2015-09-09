@@ -1,4 +1,4 @@
-Python script `scripts/mccortex-server.py` starts a webserver:
+Python script `scripts/mccortex-server.py` starts a webserver which answers queries with JSON:
 
     usage: python mccortex-server.py <port> [mccortex args]
 
@@ -6,13 +6,21 @@ The script starts up McCortex and loads the graph and link files, which are stor
 
     ./scripts/mccortex-server.py 2306 -m 80G --coverages --edges -p NA12878.ctp.gz NA12878.ctx
 
-You can then query the server:
+You can then query the server about a kmer:
 
     curl localhost:2306/CAGTGGCCA
 
 Response:
 
     { "key": "CAGTGGCCA", "colours": [15], "left": "T", "right": "T", "edges": "88", "links": [{"forward": false, "juncs": "A", "colours": [1]}] }
+
+Or you can query the server for a random kmer:
+
+     curl localhost:2307/random
+
+Response:
+
+    { "key": "CATCAGTGG", "colours": [1], "left": "GT", "right": "C", "edges": "c2", "links": [] }
 
 ## Response fields:
 - `key` (string): the kmer key of the requested kmer
@@ -26,7 +34,7 @@ Response:
   * `colours` (list): a list of link coverages in each colour
 
 ### Hexadecimal edge coding
-Bases `{A,C,G,T}` are represented as `{1,2,4,8}` respectively. One character for the edges to the left, another for the edges to the right. Example: kmer `CAGTGGCCA` with edges `c8` (=> `0b 1100 0011`) means `{G,T}` to the left, `{A,C}` to the right:
+Bases `{A,C,G,T}` are represented as `{1,2,4,8}` respectively. One character for the edges to the left, another for the edges to the right. Example: kmer `CAGTGGCCA` with edges `c3` (=> `0b 1100 0011`) means `{G,T}` to the left, `{A,C}` to the right:
 
     [G]CAGTGGCC __               __ AGTGGCCA[A]
                   \_ CAGTGGCCA _/
