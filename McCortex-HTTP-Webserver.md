@@ -47,5 +47,5 @@ Bases `{A,C,G,T}` are represented as `{1,2,4,8}` respectively. One character for
 * `-p,--paths <in.ctp.gz>`: links file to load
 
 ## Motivation
-The idea is that the webserver can be used to aim visualisation, haplotyping and other third party applications of de bruijn graphs and McCortex. Loading a human sample can take ~20 minutes, so loading up a server and being able to get instant answers to kmer queries is useful. 
+The idea is that the webserver can be used to aid visualisation, haplotyping and other third party applications of de Bruijn graphs and McCortex. Loading a human sample can take ~20 minutes, so loading up a server and being able to get instant answers to kmer queries is useful. 
 
