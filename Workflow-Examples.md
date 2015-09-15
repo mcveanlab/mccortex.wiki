@@ -1,19 +1,20 @@
 ### Table of Contents
-- [Automatically Running](#AutomaticallyRunning)
-- [Graph Construction](#BuildGraph)
-- [GFA Output](#GFAOutput)
-- [Merge Graphs](#MergeGraphs)
-- [Kmer Error Cleaning](#KmerErrorCleaning)
-- [Read Threading](#ReadThreading)
-- [Link Error Cleaning](#LinkErrorCleaning)
-- [Merge Links](#MergeLinks)
-- [Call Variants](#CallVariants)
-- [Compare to a Reference](#CallBreakpoints)
+- [Quickstart](#AutomaticallyRunning)
+- [Graph construction](#BuildGraph)
+- [GFA output](#GFAOutput)
+- [Merge graphs](#MergeGraphs)
+- [Kmer distance matrix](#KmerDistMatrix)
+- [Kmer error cleaning](#KmerErrorCleaning)
+- [Read threading](#ReadThreading)
+- [Link error cleaning](#LinkErrorCleaning)
+- [Merge links](#MergeLinks)
+- [Call variants](#CallVariants)
+- [Compare to a reference](#CallBreakpoints)
 - [Post processing a VCF](#CleanupVCF)
-- [Assemble Contigs](#AssembleContigs)
-- [Filter Subgraph](#FilterSubgraph)
-- [Filter Reads](#FilterReads)
-- [Plot Graph](#PlotGraph)
+- [Assemble contigs](#AssembleContigs)
+- [Filter subgraph](#FilterSubgraph)
+- [Filter reads](#FilterReads)
+- [Plot graph](#PlotGraph)
 
 <a name="AutomaticallyRunning"/>
 ## Automatically Running McCortex Pipeline
@@ -25,27 +26,40 @@ This is the fastest way to use McCortex to go from sequence files to VCFs. It ru
 
 Construct graphs for three samples (using 70GB ram):
 
-    ctx31 build -m 70G -k 31 --sample NA12878 --seq input.fq.gz NA12878.ctx
-    ctx31 build -m 70G -k 31 --sample Mickey --seq2 reads.1.fq.gz reads.2.fq.gz Mickey.ctx
-    ctx31 build -m 70G -k 31 --sample Minnie --seq data.bam Minnie.ctx
+    mccortex31 build -m 70G -k 31 --sample NA12878 --seq input.fq.gz NA12878.ctx
+    mccortex31 build -m 70G -k 31 --sample Mickey --seq2 reads.1.fq.gz reads.2.fq.gz Mickey.ctx
+    mccortex31 build -m 70G -k 31 --sample Minnie --seq data.bam Minnie.ctx
 
 Construct graph for the reference (hg19)
 
-    ctx31 build -m 70G -k 31 --sample hg19 --seq hg19.fa.gz hg19.ctx
+    mccortex31 build -m 70G -k 31 --sample hg19 --seq hg19.fa.gz hg19.ctx
 
 <a name="GFAOutput"/>
 ## Graphical Fragment Assembly (GFA) representaiton
 
 Generate a GFA representation of the unitig graph with:
 
-    ctx31 unitigs --gfa graph.ctx > graph.gfa
+    mccortex31 unitigs --gfa graph.ctx > graph.gfa
 
 <a name="MergeGraphs"/>
 ## Merging Graphs
 
 Merge multiple graphs together. Graphs are kept as separate colours unless the `--flatten` option is used. To combine three graphs into refAndSamples.ctx:
 
-    ctx31 join --out refAndSamples.ctx NA12878.ctx Mickey.ctx Minnie.ctx
+    mccortex31 join --out refAndSamples.ctx NA12878.ctx Mickey.ctx Minnie.ctx
+
+<a name="KmerDistMatrix">
+## Colour kmer distance matrix
+
+To generate a matrix of how many kmers are shared with between any pair of colours, use the `dist` command:
+
+    mccortex31 dist --out dist.tsv NA12878.ctx Mickey.ctx Minnie.ctx
+
+Generated file `dist.tsv` is a tab separated matrix like so:
+
+    .	col0	col1
+    col0	2874186023	2107456247
+    col1	0	2796104371
 
 <a name="KmerErrorCleaning"/>
 ## Kmer Error Cleaning
@@ -53,29 +67,29 @@ There are two options here depending on sequence coverage.
 
 A) 'Clean' graphs to remove sequencing error (per sample, for high coverage samples):
 
-    ctx31 clean --out NA12878.clean.ctx NA12878.ctx
-    ctx31 clean --out Mickey.clean.ctx Mickey.ctx
-    ctx31 clean --out Minnie.clean.ctx Minnie.ctx
+    mccortex31 clean --out NA12878.clean.ctx NA12878.ctx
+    mccortex31 clean --out Mickey.clean.ctx Mickey.ctx
+    mccortex31 clean --out Minnie.clean.ctx Minnie.ctx
 
 ...then merge graphs into file `refAndSamples.ctx`. Uses 80GB ram:
 
-    ctx31 join -m 80G --out refAndSamples.clean.ctx hg19.ctx NA12878.clean.ctx Mickey.clean.ctx Minnie.clean.ctx
+    mccortex31 join -m 80G --out refAndSamples.clean.ctx hg19.ctx NA12878.clean.ctx Mickey.clean.ctx Minnie.clean.ctx
 
 B) Alternatively merge uncleaned samples then clean on the population (multiple low depth samples). Uses 100GB ram:
 
-    ctx31 clean -m 100G --out samples.clean.ctx NA12878.ctx Mickey.ctx Minnie.ctx
-    ctx31 join -m 80G --out refAndSamples.ctx hg19.ctx samples.clean.ctx
+    mccortex31 clean -m 100G --out samples.clean.ctx NA12878.ctx Mickey.ctx Minnie.ctx
+    mccortex31 join -m 80G --out refAndSamples.ctx hg19.ctx samples.clean.ctx
 
 Now we have cortex graphs of the reference and our samples with sequencing error removed.
 
 C) Another way to achieve pooled cleaning is to create a graph of kmers you want to keep, and intersect every sample with it. Note `0:` loads each sample into colour `0`:
 
-    ctx31 clean -m 100G --out keep.kmers.ctx 0:NA12878.ctx 0:Mickey.ctx 0:Minnie.ctx
-    ctx31 join -m 100G --out pop.clean.ctx --intersect keep.kmers.ctx NA12878.ctx Mickey.ctx Minnie.ctx
+    mccortex31 clean -m 100G --out keep.kmers.ctx 0:NA12878.ctx 0:Mickey.ctx 0:Minnie.ctx
+    mccortex31 join -m 100G --out pop.clean.ctx --intersect keep.kmers.ctx NA12878.ctx Mickey.ctx Minnie.ctx
 
 ### Plot Coverage Distribution
 
-The command `ctx31 clean` has the option of writing out histograms of supernode lengths and coverages with the `--covg-before`, `--covg-after`, `--len-before` and `--len-after` arguments. You can plot the results of these using a pair of scripts bundled with cortex in the `scripts/` directory (requires `R` and R packages `ggplot2` and `gridExtra`):
+The command `mccortex31 clean` has the option of writing out histograms of supernode lengths and coverages with the `--covg-before`, `--covg-after`, `--len-before` and `--len-after` arguments. You can plot the results of these using a pair of scripts bundled with cortex in the `scripts/` directory (requires `R` and R packages `ggplot2` and `gridExtra`):
 
     R --vanilla --file=scripts/plot-covg-hist.R --args covg.before_cleaning.csv covg.before_cleaning.pdf
     R --vanilla --file=scripts/plot-covg-hist.R --args covg.after_cleaning.csv covg.after_cleaning.pdf
@@ -89,19 +103,19 @@ Read threading aligns reads against the graph and generates graph `links' which 
 
 Before threading reads through the graph, you must run `inferedges`:
 
-    ctx31 inferedges -m 50G in.ctx
+    mccortex31 inferedges -m 50G in.ctx
 
 This edits `in.ctx` to add missing edges between kmers. Later steps assume all edges between kmers already exist.
 
 Thread reads through the graph to assist in assembly, generating file `refAndSamples.ctp.gz`:
 
-    ctx31 thread -m 80G --seq2 NA12878.1.fq NA12878.2.fq --out NA12878.ctp.gz refAndSamples.ctx:1
-    ctx31 thread -m 80G --seqi Mickey.bam --out Mickey.ctp.gz refAndSamples.ctx:2
-    ctx31 thread -m 80G --seqi Minnie.sam --out Minnie.ctp.gz refAndSamples.ctx:3
+    mccortex31 thread -m 80G --seq2 NA12878.1.fq NA12878.2.fq --out NA12878.ctp.gz refAndSamples.ctx:1
+    mccortex31 thread -m 80G --seqi Mickey.bam --out Mickey.ctp.gz refAndSamples.ctx:2
+    mccortex31 thread -m 80G --seqi Minnie.sam --out Minnie.ctp.gz refAndSamples.ctx:3
 
 Now the link files `NA12878.ctp.gz`, `Mickey.ctp.gz` and `Minnie.ctp.gz` are ready to be used alongside their respective graphs, e.g.:
 
-    ctx31 contigs -m 100G -p 1:NA12878.ctp.gz -p 2:Mickey.ctp.gz -p 3:Minnie.ctp.gz refAndSamples.ctx
+    mccortex31 contigs -m 100G -p 1:NA12878.ctp.gz -p 2:Mickey.ctp.gz -p 3:Minnie.ctp.gz refAndSamples.ctx
 
 Note: the reference is colour 0 in the above example.
 
@@ -110,9 +124,9 @@ Note: the reference is colour 0 in the above example.
 
 Once a set of links have been generated, we need to remove links due to sequencing error. This is done in two steps: first we use the first 1,000 kmers (with links) to pick a cleaning threshold, then we use the cleaning threshold to create a cleaned set of links.
 
-    ctx31 links -T 0.001 -L 1000 graph.raw.ctp.gz 2> links.log
+    mccortex31 links -T 0.001 -L 1000 graph.raw.ctp.gz 2> links.log
     LINK_THRESH=`grep 'suggested_cutoffs=' links.log | grep -oE '[0-9,]+$'`
-    ctx31 links --clean $LINK_THRESH --out graph.clean.ctp.gz graph.raw.ctp.gz
+    mccortex31 links --clean $LINK_THRESH --out graph.clean.ctp.gz graph.raw.ctp.gz
 
 Cleaning links also removes redundant links. Combined with removing rare links, this reduces the memory required to store graph connectivity.
 
@@ -121,12 +135,12 @@ Cleaning links also removes redundant links. Combined with removing rare links, 
 
 Similar to the `join` command, `pjoin` merges link files.
 
-    ctx31 pjoin -o refAndNA12878.ctp.gz ref.ctp.gz NA12878.ctp.gz
+    mccortex31 pjoin -o refAndNA12878.ctp.gz ref.ctp.gz NA12878.ctp.gz
 
 <a name="CallVariants" />
 ## Calling Variants
 
-    ctx31 bubbles -m 100G --out denovo.bubbles.gz --haploid 0 -p refAndSamples.ctp.gz refAndSamples.ctx
+    mccortex31 bubbles -m 100G --out denovo.bubbles.gz --haploid 0 -p refAndSamples.ctp.gz refAndSamples.ctx
 
 Uses the graph and links (`refAndSamples.ctx`, `refAndSamples.ctp.gz`) to call variants that are saved to the file `denovo.bubbles.gz`. We also specify that the first colour is a haploid sample (with `--haploid 0`). This is useful in removing bubbles caused by repeats rather than real variants.
 
@@ -148,7 +162,7 @@ or [[BWA|http://bio-bwa.sourceforge.net]]:
 
 Then we align the alleles to the reference and generate a VCF
 
-    ctx31 calls2vcf -F denovo.5pflank.sam -o denovo.vcf bubbles.txt.gz hg19.fa
+    mccortex31 calls2vcf -F denovo.5pflank.sam -o denovo.vcf bubbles.txt.gz hg19.fa
 
 This generates a VCF of sites. Genotyping variants is not yet implemented. See the [VCF post processing](#CleanupVCF) section to sort, remove duplicates, index and clean up your VCF.
 
@@ -157,13 +171,13 @@ This generates a VCF of sites. Genotyping variants is not yet implemented. See t
 
 If you have an assembled genome, you can compare your sequenced samples to it to identify large variants and re-arrangements:
 
-    ctx31 breakpoints -m 100G --seq hg19.fa --out breakpoints.txt.gz -p PlutoAndGoofy.ctp.gz PlutoAndGoofy.ctx
+    mccortex31 breakpoints -m 100G --seq hg19.fa --out breakpoints.txt.gz -p PlutoAndGoofy.ctp.gz PlutoAndGoofy.ctx
 
 The breakpoints command identifies where your samples diverge from the reference and rejoin it elsewhere. This could be small regions of clustered SNPs, inversions or translocations.
 
 We can generate a VCF of small events using `calls2vcf`:
 
-    ctx31 calls2vcf -o breakpoints.vcf breakpoints.txt.gz hg19.fa
+    mccortex31 calls2vcf -o breakpoints.vcf breakpoints.txt.gz hg19.fa
 
 See the [VCF post processing](#CleanupVCF) section to sort, remove duplicates, index and clean up your VCF.
 
@@ -191,11 +205,11 @@ Once you have called variants with the [Bubble Caller](#CallVariants) or the [Br
 
 Pull out contigs from an individual in a population.  Fills in low coverage gaps in sequence from the population if unconfounded.
 
-    ctx31 contigs -p refAndSamples.ctp.gz --colour 1 --out refAndSamples.contigs.fa refAndSamples.ctx
+    mccortex31 contigs -p refAndSamples.ctp.gz --colour 1 --out refAndSamples.contigs.fa refAndSamples.ctx
 
 The `contigs` command uses random kmers to seed contigs, therefore it may print duplicate contigs and some contigs that are substrings of others. To remove duplicate contigs you can use the `rmsubstr` command:
 
-    ctx31 rmsubstr -m 10G --out refAndSamples.contigs.rmdup.fa refAndSamples.contigs.fa
+    mccortex31 rmsubstr -m 10G --out refAndSamples.contigs.rmdup.fa refAndSamples.contigs.fa
 
 More on the [[contig assembly]] page.
 
@@ -204,7 +218,7 @@ More on the [[contig assembly]] page.
 
 Pull out a region of interest using a set of reads or kmers. The subgraph command searches out from the seed kmers by `dist` kmers (`dist >= 0`).
 
-    ctx31 subgraph --seq contig.fa contig.ctx 100 graph.ctx
+    mccortex31 subgraph --seq contig.fa contig.ctx 100 graph.ctx
 
 Input is `graph.ctx`, output is saved to `contig.ctx`. You can specify particular colours on the input to keep in the output. Add the `--invert` option to invert the kmers selected - only take those further than `dist` kmers.
 
@@ -213,7 +227,7 @@ Input is `graph.ctx`, output is saved to `contig.ctx`. You can specify particula
 
 Filter reads by whether or not they share a kmer with a graph:
 
-    ctx31 reads [--fasta|--fastq] --seq in1.fa out.se --seq2 in.1.fq in.2.fq out.pair in.ctx
+    mccortex31 reads [--fasta|--fastq] --seq in1.fa out.se --seq2 in.1.fq in.2.fq out.pair in.ctx
 
 Will save reads from `in1.fa` to `out.se.fa.gz` and from `in.1.fq`,`in.2.fq` to `out.pair.1.fa.gz`,`out.pair.2.fa.gz`. Output options are `--fasta` or `--fastq`. Paired end reads (`--seq2`) are considered touching the graph if either read shares one or more kmers with the graph. Add the `--invert` option to select reads that DO NOT touch the graph.
 
