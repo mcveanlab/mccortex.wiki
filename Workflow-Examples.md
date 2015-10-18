@@ -8,9 +8,10 @@
 - [Read threading](#ReadThreading)
 - [Link error cleaning](#LinkErrorCleaning)
 - [Merge links](#MergeLinks)
-- [Call variants](#CallVariants)
-- [Compare to a reference](#CallBreakpoints)
+- [Call variants: bubble caller](#BubbleCaller)
+- [Call variants: breakpoint caller](#BreakpointCaller)
 - [Post processing a VCF](#CleanupVCF)
+- [Annotating a VCF with coverage](#VCFGraphCoverage)
 - [Assemble contigs](#AssembleContigs)
 - [Filter subgraph](#FilterSubgraph)
 - [Filter reads](#FilterReads)
@@ -137,8 +138,8 @@ Similar to the `join` command, `pjoin` merges link files.
 
     mccortex31 pjoin -o refAndNA12878.ctp.gz ref.ctp.gz NA12878.ctp.gz
 
-<a name="CallVariants" />
-## Calling Variants
+<a name="Bubble caller" />
+## Calling variants: bubble caller
 
     mccortex31 bubbles -m 100G --out denovo.bubbles.gz --haploid 0 -p refAndSamples.ctp.gz refAndSamples.ctx
 
@@ -166,14 +167,14 @@ Then we align the alleles to the reference and generate a VCF
 
 This generates a VCF of sites. Genotyping variants is not yet implemented. See the [VCF post processing](#CleanupVCF) section to sort, remove duplicates, index and clean up your VCF.
 
-<a name="CallBreakpoints" />
-## Compare to a Reference
+<a name="BreakpointCaller" />
+## Call variants: breakpoint caller
 
 If you have an assembled genome, you can compare your sequenced samples to it to identify large variants and re-arrangements:
 
     mccortex31 breakpoints -m 100G --seq hg19.fa --out breakpoints.txt.gz -p PlutoAndGoofy.ctp.gz PlutoAndGoofy.ctx
 
-The breakpoints command identifies where your samples diverge from the reference and rejoin it elsewhere. This could be small regions of clustered SNPs, inversions or translocations.
+The breakpoints command identifies where your samples diverge from the reference and rejoin it elsewhere. This could be small regions of clustered SNPs, indels, inversions or translocations.
 
 We can generate a VCF of small events using `calls2vcf`:
 
@@ -199,6 +200,25 @@ Once you have called variants with the [Bubble Caller](#CallVariants) or the [Br
       ./scripts/bash/vcf-rename > calls.norm.vcf
     bgzip calls.norm.vcf
     bcftools index calls.norm.vcf.gz
+
+<a name="VCFGraphCoverage" />
+## Annotating a VCF with graph coverage
+
+Given a sorted VCF, a reference and a cortex graph, we can annotate the VCF with the coverage for each sample in the graph:
+
+    mccortex31 vcfcov --out out.vcf.gz --ref ref.fa in.vcf graph.ctx
+
+Note: the VCF must be sorted and the reference must contain all the chromosomes in the VCF. The order of the chromosomes in the VCF and reference do not matter and do not need to be the same. 
+
+For each sample in the graph, we add a sample to the VCF with the same name. For each sampel we add four fields:
+- `NK31R` number of kmers unique to the reference haplotype
+- `NK31A` number of kmers unique to the alternative haplotypes
+- `CK31R` mean coverage of kmers unique to the reference
+- `CK31A` mean coverage of kmers unique to the alternative allele
+
+`vcfcov` works with biallelic and multiallelic VCFs. The VCF must be sorted and will be printed in the order it was read in. With no `--out` argument `vcfcov` prints to STDOUT. 
+
+Coverage is calculated by assembling all local haplotypes and finding which kmers uniquely support an alternative allele. We then report the number and mean [[kmer coverage]] on each reference and alternative allele.
 
 <a name="AssembleContigs" />
 ## Assemble Contigs
