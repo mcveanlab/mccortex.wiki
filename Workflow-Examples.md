@@ -54,7 +54,7 @@ Merge multiple graphs together. Graphs are kept as separate colours unless the `
 
 To generate a matrix of how many kmers are shared with between any pair of colours, use the `dist` command:
 
-    mccortex31 dist --out dist.tsv NA12878.ctx Mickey.ctx Minnie.ctx
+    mccortex31 dist -m 50G --out dist.tsv NA12878.ctx Mickey.ctx Minnie.ctx
 
 Generated file `dist.tsv` is a tab separated matrix like so:
 
@@ -68,9 +68,9 @@ There are two options here depending on sequence coverage.
 
 A) 'Clean' graphs to remove sequencing error (per sample, for high coverage samples):
 
-    mccortex31 clean --out NA12878.clean.ctx NA12878.ctx
-    mccortex31 clean --out Mickey.clean.ctx Mickey.ctx
-    mccortex31 clean --out Minnie.clean.ctx Minnie.ctx
+    mccortex31 clean -m 60G --out NA12878.clean.ctx NA12878.ctx
+    mccortex31 clean -m 60G --out Mickey.clean.ctx Mickey.ctx
+    mccortex31 clean -m 60G --out Minnie.clean.ctx Minnie.ctx
 
 ...then merge graphs into file `refAndSamples.ctx`. Uses 80GB ram:
 
@@ -90,12 +90,12 @@ C) Another way to achieve pooled cleaning is to create a graph of kmers you want
 
 ### Plot Coverage Distribution
 
-The command `mccortex31 clean` has the option of writing out histograms of supernode lengths and coverages with the `--covg-before`, `--covg-after`, `--len-before` and `--len-after` arguments. You can plot the results of these using a pair of scripts bundled with cortex in the `scripts/` directory (requires `R` and R packages `ggplot2` and `gridExtra`):
+The command `mccortex31 clean` has the option of writing out histograms of supernode lengths and coverages with the `--covg-before`, `--covg-after`, `--len-before` and `--len-after` arguments. You can plot the results of these using a pair of scripts bundled with McCortex in the `scripts/` directory (requires `R` and R packages `ggplot2` and `gridExtra`):
 
-    R --vanilla --file=scripts/plot-covg-hist.R --args covg.before_cleaning.csv covg.before_cleaning.pdf
-    R --vanilla --file=scripts/plot-covg-hist.R --args covg.after_cleaning.csv covg.after_cleaning.pdf
-    R --vanilla --file=scripts/plot-length-hist.R --args length.before_cleaning.csv length.before_cleaning.pdf
-    R --vanilla --file=scripts/plot-length-hist.R --args length.after_cleaning.csv length.after_cleaning.pdf
+    scripts/plot-covg-hist.R covg.before_cleaning.csv covg.before_cleaning.pdf
+    scripts/plot-covg-hist.R covg.after_cleaning.csv covg.after_cleaning.pdf
+    scripts/plot-length-hist.R length.before_cleaning.csv length.before_cleaning.pdf
+    scripts/plot-length-hist.R length.after_cleaning.csv length.after_cleaning.pdf
 
 <a name="ReadThreading" />
 ## Read Threading
@@ -136,7 +136,7 @@ Cleaning links also removes redundant links. Combined with removing rare links, 
 
 Similar to the `join` command, `pjoin` merges link files.
 
-    mccortex31 pjoin -o refAndNA12878.ctp.gz ref.ctp.gz NA12878.ctp.gz
+    mccortex31 pjoin -m 30G -o refAndNA12878.ctp.gz ref.ctp.gz NA12878.ctp.gz
 
 <a name="Bubble caller" />
 ## Calling variants: bubble caller
@@ -206,7 +206,7 @@ Once you have called variants with the [Bubble Caller](#CallVariants) or the [Br
 
 Given a sorted VCF, a reference and a cortex graph, we can annotate the VCF with the coverage for each sample in the graph:
 
-    mccortex31 vcfcov --out out.vcf.gz --ref ref.fa in.vcf graph.ctx
+    mccortex31 vcfcov -m 60G --out out.vcf.gz --ref ref.fa in.vcf graph.ctx
 
 Note: the VCF must be sorted and the reference must contain all the chromosomes in the VCF. The order of the chromosomes in the VCF and reference do not matter and do not need to be the same. 
 
