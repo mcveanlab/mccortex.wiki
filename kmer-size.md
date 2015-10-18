@@ -15,3 +15,5 @@ Choosing optimal kmer size must take in to account:
 * genome complexity
 
 Higher kmer sizes make it easier to resolve repeats but harder to distinguish sequencing error.
+
+Kmer size affects the [[kmer coverage]].
