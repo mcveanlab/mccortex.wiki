@@ -8,10 +8,11 @@
 - [Read threading](#ReadThreading)
 - [Link error cleaning](#LinkErrorCleaning)
 - [Merge links](#MergeLinks)
-- [Call variants: bubble caller](#BubbleCaller)
-- [Call variants: breakpoint caller](#BreakpointCaller)
-- [Post processing a VCF](#CleanupVCF)
-- [Annotating a VCF with coverage](#VCFGraphCoverage)
+- [Calling variants](#CallingVariants)
+  * [Bubble caller](#BubbleCaller)
+  * [Breakpoint caller](#BreakpointCaller)
+  * [Post processing a VCF](#CleanupVCF)
+  * [Annotating a VCF with coverage](#VCFGraphCoverage)
 - [Assemble contigs](#AssembleContigs)
 - [Filter subgraph](#FilterSubgraph)
 - [Filter reads](#FilterReads)
@@ -138,8 +139,20 @@ Similar to the `join` command, `pjoin` merges link files.
 
     mccortex31 pjoin -m 30G -o refAndNA12878.ctp.gz ref.ctp.gz NA12878.ctp.gz
 
-<a name="Bubble caller" />
-## Calling variants: bubble caller
+<a name="CallingVariants" />
+## Calling variants
+
+There are two algorithms for identifying putative variants in a McCortex graph -- the bubble and breakpoint callers. Both work with one or more graph colours (i.e. multi-sample). The bubble caller optionally takes a reference colour, the breakpoint caller requires a reference.
+
+Calling variants is a four step process:
+
+1. make graph calls with `breakpoints` or `bubbles` command
+2. convert calls to VCF with `calls2vcf` command
+3. sort VCFs, merge and remove duplicates, compress and index etc.
+4. add sample coverage with `vcfcov` command
+
+<a name="BubbleCaller" />
+### Bubble caller
 
     mccortex31 bubbles -m 100G --out denovo.bubbles.gz --haploid 0 -p refAndSamples.ctp.gz refAndSamples.ctx
 
@@ -168,7 +181,7 @@ Then we align the alleles to the reference and generate a VCF
 This generates a VCF of sites. Genotyping variants is not yet implemented. See the [VCF post processing](#CleanupVCF) section to sort, remove duplicates, index and clean up your VCF.
 
 <a name="BreakpointCaller" />
-## Call variants: breakpoint caller
+### Breakpoint caller
 
 If you have an assembled genome, you can compare your sequenced samples to it to identify large variants and re-arrangements:
 
@@ -191,7 +204,7 @@ Results can be plotted on a [Circos](http://circos.ca) plot using a perl script 
 Plot appears in `out-dir/circos.png`. 
 
 <a name="CleanupVCF" />
-## Post processing a VCF
+### Post processing a VCF
 
 Once you have called variants with the [Bubble Caller](#CallVariants) or the [Breakpoint Caller](#CallBreakpoints), you are left with an unsorted VCF `calls.raw.vcf`. Our proposed post-processing sorts, removes duplicates, renames variants, compresses and indexes the VCF:
 
@@ -202,7 +215,7 @@ Once you have called variants with the [Bubble Caller](#CallVariants) or the [Br
     bcftools index calls.norm.vcf.gz
 
 <a name="VCFGraphCoverage" />
-## Annotating a VCF with graph coverage
+### Annotating a VCF with graph coverage
 
 Given a sorted VCF, a reference and a cortex graph, we can annotate the VCF with the coverage for each sample in the graph:
 
