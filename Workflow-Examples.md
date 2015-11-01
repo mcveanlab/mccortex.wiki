@@ -150,6 +150,7 @@ Calling variants is a four step process:
 2. convert calls to VCF with `calls2vcf` command
 3. sort VCFs, merge and remove duplicates, compress and index etc.
 4. add sample coverage with `vcfcov` command
+5. genotype samples with `vcfgeno` command
 
 <a name="BubbleCaller" />
 ### Bubble caller
@@ -223,15 +224,18 @@ Given a sorted VCF, a reference and a cortex graph, we can annotate the VCF with
 
 Note: the VCF must be sorted and the reference must contain all the chromosomes in the VCF. The order of the chromosomes in the VCF and reference do not matter and do not need to be the same. 
 
-For each sample in the graph, we add a sample to the VCF with the same name. For each sampel we add four fields:
-- `NK31R` number of kmers unique to the reference haplotype
-- `NK31A` number of kmers unique to the alternative haplotypes
-- `CK31R` mean coverage of kmers unique to the reference
-- `CK31A` mean coverage of kmers unique to the alternative allele
+For each sample in the graph, we add a sample to the VCF with the same name. For each sample we add two fields:
+- `K31R` mean coverage of kmers unique to the reference
+- `K31A` mean coverage of kmers unique to the alternative allele
 
 `vcfcov` works with biallelic and multiallelic VCFs. The VCF must be sorted and will be printed in the order it was read in. With no `--out` argument `vcfcov` prints to STDOUT. 
 
 Coverage is calculated by assembling all local haplotypes and finding which kmers uniquely support an alternative allele. We then report the number and mean [[kmer coverage]] on each reference and alternative allele.
+
+## Genotyping
+
+    mccortex31 vcfgeno -m 60G --out out.vcf.gz --cov 40 in.vcf graph.ctx
+
 
 <a name="AssembleContigs" />
 ## Assemble Contigs
