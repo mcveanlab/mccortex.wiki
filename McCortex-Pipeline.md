@@ -73,9 +73,12 @@ You can specify what you would like to run by adding a target to the end the com
 * `links` - build and clean links
 * `bubbles` - make bubble calls (default if no target given and no reference)
 * `breakpoints` - make breakpoint calls
-* `bubblevcf` - make bubble VCF
-* `breakpointvcf` - make breakpoint VCF
-* `vcfs` - make all VCF files including union (default if no target given with a reference)
+* `bub-vcf` - make bubble VCF
+* `brk-vcf` - make breakpoint VCF
+* `bub-geno-vcf` - make bubble VCF and genotype
+* `brk-geno-vcf` - make breakpoint VCF and genotype
+* `vcfs` - make all VCF files, create union, genotype (default if no target given with a reference)
+* `plots` - plots for graph/link construction results
 * `contigs` - assemble contigs for each sample
 * `<outdir>/k<k>/contigs/<sample>.rmdup.fa.gz` to assemble contigs for a given sample and kmer-size
 
@@ -110,11 +113,11 @@ Below is a simple example, with two samples (NA12878 and NA12880). McCortex dire
     ~/bin/mccortex/scripts/make-pipeline.pl -r /data/references/hg19.fa 27,31,51 mccortex_job > job.mk
     make -f job.mk CTXDIR=~/bin/mccortex MEM=300G
 
-Results are now in `mccortex_job/vcfs/bubbles.k27.k31.k51.vcf.gz` and `mccortex_job/vcfs/breakpoints.k27.k31.k51.vcf.gz`
+Genotyped VCFs are now in `mccortex_job/vcfs/bubbles.k27.k31.k51.geno.vcf.gz` and `mccortex_job/vcfs/breakpoints.k27.k31.k51.geno.vcf.gz`
 
 <a name="Notes"/>
 ## Final Notes
 
 **Warning:** if you modify cortex graph files or link files and re-run your Makefile, it will re-generate the VCFs. This is because it detects that a dependency (the input files for variant calling) have changed. However it is ok to delete (rather than modify) input and intermediate files without triggering a re-run.
 
-Once the graph files have been cleaned to remove sequencing error, you can delete the raw graph files if you wish to free up disk space. This will not interfere with the running job or any re-started jobs. The same applies to raw link files once link cleaning has finished. These files are found in `<outdir>/k<K>/graphs/<sampleid>.raw.ctx` and `<outdir>/k<K>/links/<sampleid>.raw.ctp.gz`.
+Once the link files have been cleaned to remove sequencing error, you can delete the raw link files if you wish to free up disk space. This will not interfere with the running job or any re-started jobs. These files are found in `<outdir>/k<K>/links/<sampleid>.raw.ctp.gz`. Raw graph files are used to generate VCFs so you need to keep them until you have genotyped VCFs. Raw graph files are found in `<outdir>/k<K>/graphs/<sampleid>.raw.ctx`.
