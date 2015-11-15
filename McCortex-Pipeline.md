@@ -4,6 +4,7 @@
 - [Running](#Running)
 - [Example](#Example)
 - [Results](#Results)
+- [Report](#Report)
 - [Final notes](#Notes)
 
 The `scripts/make-pipeline.pl` script makes it simple to quickly generate a script to run all the steps to go from sequence files to VCF files and sample assemblies. Sequence files may be in any of SAM,BAM,FASTA,FASTQ or gzipped FASTA/FASTQ formats. First the script generates a `Makefile`. You then run this makefile with the `make` command which generates your result VCFs. 
@@ -99,9 +100,23 @@ You can run multiple jobs in parallel using the `make` command line option `--jo
 <a name="Results"/>
 ## Where are my results?
 
-VCF results can be found in `<outdir>/vcfs/`. There is one VCF for results found with the bubble caller and another for results from the breakpoint caller e.g. `outdir/vcfs/breakpoints.k29.k31.vcf.gz`, `outdir/vcfs/bubbles.k29.k31.vcf.gz`.
+VCF results can be found in `<outdir>/vcfs/`. There is one VCF for results found with the bubble caller and another for results from the breakpoint caller e.g. `outdir/vcfs/breakpoints.k29.k31.geno.vcf.gz`, `outdir/vcfs/bubbles.k29.k31.geno.vcf.gz`.
 
 Individual sample assemblies can be found at: `<outdir>/k<K>/contigs/<sample>.rmdup.fa.gz`. 
+
+<a name="Report"/>
+## Generate a report
+
+To generate a report after running, run:
+
+    ~/mccortex/scripts/make-report.pl proj myreport
+
+where `proj` is your run directory and `myreport` is a directory (to be created) to put your report in. To run `R` and `latex` to compile the report, run:
+
+    cd myreport
+    make
+
+Will generate a file `myreport/report.pdf`. This may be useful in inspecting cleaning threshold and sample coverage. 
 
 <a name="Example"/>
 ## Example
