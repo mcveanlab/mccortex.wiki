@@ -234,8 +234,11 @@ Coverage is calculated by assembling all local haplotypes and finding which kmer
 
 ## Genotyping
 
+After adding sample coverage for variants using the `vcfcov` -- one sample at a time or all at once -- you can genotype a VCF with:
+
     mccortex31 vcfgeno -m 60G --out out.vcf.gz --cov 40 in.vcf graph.ctx
 
+Adding `-r` (`--rm-cov`) will remove the annotations added by `vcfcov` after setting the genotype.
 
 <a name="AssembleContigs" />
 ## Assemble Contigs
