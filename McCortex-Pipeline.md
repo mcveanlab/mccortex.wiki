@@ -79,7 +79,6 @@ You can specify what you would like to run by adding a target to the end the com
 * `bub-geno-vcf` - make bubble VCF and genotype
 * `brk-geno-vcf` - make breakpoint VCF and genotype
 * `vcfs` - make all VCF files, create union, genotype (default if no target given with a reference)
-* `plots` - plots for graph/link construction results
 * `contigs` - assemble contigs for each sample
 * `<outdir>/k<k>/contigs/<sample>.rmdup.fa.gz` to assemble contigs for a given sample and kmer-size
 
