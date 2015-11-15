@@ -210,7 +210,7 @@ Plot appears in `out-dir/circos.png`.
 Once you have called variants with the [Bubble Caller](#CallVariants) or the [Breakpoint Caller](#CallBreakpoints), you are left with an unsorted VCF `calls.raw.vcf`. Our proposed post-processing sorts, removes duplicates, renames variants, compresses and indexes the VCF:
 
     ./scripts/bash/vcf-sort calls.raw.vcf > calls.sorted.vcf
-    bcftools norm --remove-duplicates --fasta-ref ref.fa --multiallelics +both $< | \
+    bcftools norm --remove-duplicates --fasta-ref ref.fa --multiallelics -any $< | \
       ./scripts/bash/vcf-rename > calls.norm.vcf
     bgzip calls.norm.vcf
     bcftools index calls.norm.vcf.gz
