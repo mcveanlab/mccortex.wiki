@@ -12,7 +12,8 @@
   * [Bubble caller](#BubbleCaller)
   * [Breakpoint caller](#BreakpointCaller)
   * [Post processing a VCF](#CleanupVCF)
-  * [Annotating a VCF with coverage](#VCFGraphCoverage)
+  * [Adding graph coverage to a VCF](#VCFGraphCoverage)
+  * [Genotyping a VCF](#GenotypingAVCF)
 - [Assemble contigs](#AssembleContigs)
 - [Filter subgraph](#FilterSubgraph)
 - [Filter reads](#FilterReads)
@@ -179,7 +180,7 @@ Then we align the alleles to the reference and generate a VCF
 
     mccortex31 calls2vcf -F denovo.5pflank.sam -o denovo.vcf bubbles.txt.gz hg19.fa
 
-This generates a VCF of sites. Genotyping variants is not yet implemented. See the [VCF post processing](#CleanupVCF) section to sort, remove duplicates, index and clean up your VCF.
+This generates a VCF of sites without genotypes and will contain duplicates. See the [VCF post processing](#CleanupVCF) section to sort, remove duplicates, index and clean up your VCF.
 
 <a name="BreakpointCaller" />
 ### Breakpoint caller
@@ -194,7 +195,7 @@ We can generate a VCF of small events using `calls2vcf`:
 
     mccortex31 calls2vcf -o breakpoints.vcf breakpoints.txt.gz hg19.fa
 
-See the [VCF post processing](#CleanupVCF) section to sort, remove duplicates, index and clean up your VCF.
+This generates a VCF of sites without genotypes and will contain duplicates. See the [VCF post processing](#CleanupVCF) section to sort, remove duplicates, index and clean up your VCF.
 
 Results can be plotted on a [Circos](http://circos.ca) plot using a perl script in `scripts/`:
 
@@ -215,6 +216,8 @@ Once you have called variants with the [Bubble Caller](#CallVariants) or the [Br
     bgzip calls.norm.vcf
     bcftools index calls.norm.vcf.gz
 
+Next see VCF [coverage](#GenotypingAVCF) and [genotyping](#GenotypingAVCF).
+
 <a name="VCFGraphCoverage" />
 ### Annotating a VCF with graph coverage
 
@@ -232,7 +235,8 @@ For each sample in the graph, we add a sample to the VCF with the same name. For
 
 Coverage is calculated by assembling all local haplotypes and finding which kmers uniquely support an alternative allele. We then report the number and mean [[kmer coverage]] on each reference and alternative allele.
 
-## Genotyping
+<a name="GenotypingAVCF" />
+### Genotyping
 
 After adding sample coverage for variants using the `vcfcov` -- one sample at a time or all at once -- you can genotype a VCF with:
 
