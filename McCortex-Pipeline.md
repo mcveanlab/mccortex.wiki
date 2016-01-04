@@ -70,16 +70,18 @@ To run your pipeline you need to pass two options, `CTXDIR` the path to McCortex
 `MEM` is used as a guide and usage may be slightly above the given value. To be save, pass a value lower than your machine limit. 
 
 You can specify what you would like to run by adding a target to the end the command:
-* `graphs` - build and clean graphs
-* `links` - build and clean links
-* `bubbles` - make bubble calls (default if no target given and no reference)
-* `breakpoints` - make breakpoint calls
-* `bub-vcf` - make bubble VCF
-* `brk-vcf` - make breakpoint VCF
-* `bub-geno-vcf` - make bubble VCF and genotype
-* `brk-geno-vcf` - make breakpoint VCF and genotype
-* `vcfs` - make all VCF files, create union, genotype (default if no target given with a reference)
-* `contigs` - assemble contigs for each sample
+* `graphs`       - build and clean graphs
+* `links`        - build and clean links
+* `bubbles`      - make bubble calls
+* `breakpoints`  - make breakpoint calls
+* `bub-vcf`      - make bubble VCF
+* `brk-vcf`      - make breakpoint VCF
+* `bub-geno-vcf` - genotyped bubble VCF
+* `brk-geno-vcf` - genotyped breakpoint VCF
+* `vcfs`         - make all vcfs  [default]
+* `contigs`      - assemble contigs for each sample
+* `contigs-pop`  - assemble contigs after popping bubbles
+* `unitigs`      - dump unitigs for each sample
 * `<outdir>/k<k>/contigs/<sample>.rmdup.fa.gz` to assemble contigs for a given sample and kmer-size
 
 By default if no target is given, `bubbles` is run if there is no reference and `vcfs` if there is. 
