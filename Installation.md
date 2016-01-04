@@ -1,10 +1,10 @@
 To download and compile:
 
-    git clone https://github.com/mcveanlab/mccortex
+    git clone --recursive https://github.com/mcveanlab/mccortex
     cd mccortex
     make
 
-This generates an executable `ctx31` in `mccortex/bin/`.  Running `make` for the first time requires internet access to fetch some dependencies.  First compilation can take some time. 
+This generates an executable `bin/mccortex31`.  Running `make` for the first time requires internet access to fetch some dependencies.  First compilation may take some time. 
 
 The command `ctx31` handles kmer sizes 3-31. To compile for larger values of `k` (kmer-size), e.g. ctx63 to handle 33-63:
 
@@ -32,6 +32,6 @@ The optional perl scripts require the [JSON Module](http://search.cpan.org/~maka
 Updating
 --------
 
-To get the latest version, run in the ninja-cortex directory:
+To get the latest version, run in the McCortex directory:
 
     ./scripts/update.sh
