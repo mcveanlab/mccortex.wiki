@@ -1,0 +1,1 @@
+A supernode is another name for a [[unitig]]
