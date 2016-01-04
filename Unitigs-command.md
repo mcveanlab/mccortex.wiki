@@ -1,6 +1,6 @@
 Pull out [[unitigs|unitig]] from a cortex graph (or several of them mushed together).
 
-    usage: ctx31 unitigs [options] <in.ctx> [<in2.ctx> ...]
+    usage: mccortex31 unitigs [options] <in.ctx> [<in2.ctx> ...]
       Print supernodes with k-1 bases of overlap.
     
       Options:  --memory <M> Memory to use (e.g. 2GB)
@@ -10,4 +10,4 @@ Pull out [[unitigs|unitig]] from a cortex graph (or several of them mushed toget
 
 Plot a graph (small graphs only!) using [graphviz](http://www.graphviz.org):
 
-    ctx31 unitigs --graphviz graph.ctx | dot -Tpdf > graph.pdf
+    mccortex31 unitigs --graphviz graph.ctx | dot -Tpdf > graph.pdf
