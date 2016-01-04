@@ -1,7 +1,7 @@
 ### Concepts:
 * [[de Bruijn graph]]
 * [[kmer-key]]
-* [[supernode]]
+* [[unitig]] (previously called supernodes)
 
 ### Operations:
 * [[Graph Construction]]
