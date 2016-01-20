@@ -33,6 +33,6 @@ If the kmers to remove are themselves in a graph rather than FASTA/FASTQ/BAM for
 
 Get kmers in `in.ctx` that are in both `a.ctx` and `b.ctx`, write to `out.ctx`
 
-    mccortex31 join --out out.ctx --intersection a.ctx --intersection b.ctx in.ctx
+    mccortex31 join --out out.ctx --intersect a.ctx --intersect b.ctx in.ctx
 
 Coverage/colour information from `a.ctx` and `b.ctx` will not be merged into the output file `out.ctx`.
