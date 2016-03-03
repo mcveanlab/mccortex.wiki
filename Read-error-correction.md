@@ -1,0 +1,1 @@
+If you only want to error correct reads to match the graph, you can use the McCortex `correct` command. The correct command outputs bases in uppercase if they are supported by one or more kmers in the graph and otherwise in lowercase.
