@@ -7,7 +7,7 @@ General Rules:
 3. If a link starts at kmer **A** and ends at kmer **B**, there exists a link on kmer **B** that goes from **B** to **A**
 
 Rule 1 may also be re-written in terms of [[unitigs|unitig]] as:
-> Link information may only occur on the first node of a supernode going in the opposite direction, or the last node going in the same direction. When a unitig is only one node long this means the node may have links going in both directions.
+> Link information may only occur on the first node of a unitig going in the opposite direction, or the last node going in the same direction. When a unitig is only one node long this means the node may have links going in both directions.
 
 Traversal
 ---------
