@@ -1,4 +1,4 @@
-Links are paths through a graph (de bruijn or unitig) -- we focus on de bruijn graph. Links are added to kmers to connect them to other kmers. This helps resolve areas of low complexity in the graph. Links are created from reads and helps us help us assemble longer contigs when traversing the graph. 
+Links are paths through a graph (de bruijn or unitig) -- we focus on de bruijn graph. Links are added to kmers to connect them to other kmers. This helps resolve areas of low complexity in the graph. Links are created from reads and help us assemble longer contigs when traversing the graph. 
 
 General Rules:
 --------------
