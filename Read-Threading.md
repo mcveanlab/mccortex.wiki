@@ -1,0 +1,1 @@
+The `thread` command error corrects reads and uses them to generates [[links|Graph-links]]. 
