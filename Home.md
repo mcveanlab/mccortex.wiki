@@ -4,7 +4,7 @@ McCortex is a genome assembler and variant caller. It has a rich set of features
 
 Check out [[Installation]], [[Workflow Examples]] and running the [[McCortex Pipeline]]. More information in the [[Glossary]], on [[file formats]] and the [[McCortex webserver|McCortex-HTTP-Webserver]].
 
-If you find a bug, please submit it as an [[Issue|https://github.com/mcveanlab/mccortex/issues]] on github.
+Got a question? Check out the [[FAQs]]. If you find a bug, please submit it as an [[Issue|https://github.com/mcveanlab/mccortex/issues]] on github.
 
 For a list of authors please see the [[Authors|https://github.com/mcveanlab/mccortex/blob/master/AUTHORS]] file. 
 
