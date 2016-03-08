@@ -9,3 +9,8 @@ Got a question? Check out the [[FAQs]]. If you find a bug, please submit it as a
 For a list of authors please see the [[Authors|https://github.com/mcveanlab/mccortex/blob/master/AUTHORS]] file. 
 
 McCortex is released under the [[MIT|http://opensource.org/licenses/MIT]] license. To find out more about the code please read the [[Contributing]] page.
+
+
+'Cortex with low memory and read threading' is currently unpublished. Please cite previous cortex_var papers:
+- De novo assembly and genotyping of variants using colored de Bruijn graphs, Iqbal(), Caccamo(), Turner, Flicek, McVean (Nature Genetics) (2012) (doi:10.1038/ng.1028)
+- High-throughput microbial population genomics using the Cortex variation assembler, Iqbal, Turner, McVean (Bioinformatics) (Nov 2012) (doi:10.1093/bioinformatics/bts673)
