@@ -5,6 +5,8 @@ Links are a compressed representation of input sequence. Notably, they are compr
 
 Loading different combinations of samples along side each other does not count as editing the graph. Each sample's graph must not be edited after creating the sample's links.
 
+**See also:** [[Infer edges|Infer-Edges]]
+
 Coverage runs of less than `k`?
 -------------------------------
 
