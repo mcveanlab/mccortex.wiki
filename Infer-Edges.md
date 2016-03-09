@@ -17,6 +17,7 @@ The `inferedges` McCortex command adds edges between all adjacent kmers in the g
 
 You must run the infer edges step on graphs before threading reads through the graph to make links if you wish to use the links in a multi-sample setting (any situation where multiple samples are loaded at once).
 
+Inferring edges results in a connected graph identical to a graph built at `k-1`.
 
 Background
 ----------
