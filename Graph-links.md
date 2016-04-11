@@ -22,9 +22,11 @@ Link files are stored with the extension `.ctp` or `.ctp.gz` if compressed. They
 * `kmer` is the kmer key
 * number of links attached to this kmer
 
+Kmers are those that have links attached. Only kmers that precede a collapse in the graph can have links attached.
+
 **link line:**
 `<F|R> <num_juncs> <counts0,counts1,...> <junctions> <seq=... juncpos=... ...>`
-* `F|R` indicate if the link goes in the forward or reverse orientation of the `kmer`
+* `F|R` indicates if the link starts with the kmer in the forward (`F`) or reverse (`R`) orientation
 * `num_juncs` is the number of junction that this link spans. A junction is when the graph splits (forks) in the direction we are traversing. Edges coming together are not counted as junctions
 * `counts` is the number of times this link is seen in each sample
 * `junctions` the junction choices made by this link
