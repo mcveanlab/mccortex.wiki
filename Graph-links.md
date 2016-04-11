@@ -12,3 +12,98 @@ Rule 1 may also be re-written in terms of [[unitigs|unitig]] as:
 Traversal
 ---------
 Given three points in a graph: **A**,**B**,**C**, if we can traverse from **B**->**A** and from **A**->**C**, then we can traverse from **B**->**C**.
+
+Link files
+----------
+Link files are stored with the extension `.ctp` or `.ctp.gz` if compressed. They are plain text documents that start with a JSON header and are followed by the following format: a kmer line, followed by one or more link lines which start at the given kmer.
+
+**Kmer line:**
+`<kmer> <number of links>`:
+* `kmer` is the kmer key
+* number of links attached to this kmer
+
+**link line:**
+`<F|R> <num_juncs> <counts0,counts1,...> <junctions> <seq=... juncpos=... ...>`
+* `F|R` indicate if the link goes in the forward or reverse orientation of the `kmer`
+* `num_juncs` is the number of junction that this link spans. A junction is when the graph splits (forks) in the direction we are traversing. Edges coming together are not counted as junctions
+* `counts` is the number of times this link is seen in each sample
+* `junctions` the junction choices made by this link
+* `seq=...` this shortest sequence needed to reconstruct this link against the graph (includes initial kmer) [optional]
+* `juncpos=...` using the sequence given above, gives the indices of the kmers that have `out-degree > 1`. Index 0 would be the first kmer (seq[0..k]).
+
+**Here is an example:**
+
+    {
+        "file_format":  "ctp",
+        "format_version":       4,
+        "file_key":     "8809efe868d2caa9",
+        "graph":        {
+                "num_colours":  1,
+                "kmer_size":    9,
+                "num_kmers_in_graph":   9625,
+                "colours":      [{
+                                "colour":       0,
+                                "sample":       "SeqUniq",
+                                "total_sequence":       10014,
+                                "cleaned_tips": false,
+                                "cleaned_unitigs":      false
+                            }]
+            },
+            "commands":     [{
+                            "key":  "0e3507b2",
+                            "cmd":  ["../../bin/mccortex31", "thread", "--seq", "seq.uniq.fa", "--out", "seq.uniq.k9
+                            "cwd":  "/Users/isaac/mccortex/tests/lossless",
+                            "out_path":     "/Users/isaac/mccortex/tests/lossless/seq.uniq.k9.ctp.gz",
+                            "out_key":      "8809efe868d2caa9",
+                            "date": "2016-03-21 12:10:45",
+                            "mccortex":     "v0.0.3-472-g86b4ffe-dirty",
+                            "htslib":       "1.3-37-gfc93dfc",
+                            "zlib": "1.2.5",
+                            "user": "isaac",
+                            "host": "Montag.home",
+                            "os":   "Darwin",
+                            "osrelease":    "15.3.0",
+                            "osversion":    "Darwin Kernel Version 15.3.0: Thu Dec 10 18:40:58 PST 2015; root:xnu-32
+                            "hardware":     "x86_64",
+                            "prev": [],
+                            "thread":       {
+                                    "inputs":       [{
+                                                    "files":        ["seq.uniq.fa"],
+                                                    "interleaved":  false,
+                                                    "fq_offset":    0,
+                                                    "fq_cutoff":    0,
+                                                    "hp_cutoff":    0,
+                                                    "matepair":     "FR",
+                                                    "frag_len_min_bp":      0,
+                                                    "frag_len_max_bp":      1000,
+                                                    "one_way_gap_fill":     true,
+                                                    "use_end_check":        false,
+                                                    "max_context":  1,
+                                                    "gap_variance": 0.100000,
+                                                    "gap_wiggle":   5
+                                            }]
+            "paths":        {
+                    "num_kmers_with_paths": 1065,
+                    "num_paths":    1112,
+                    "path_bytes":   77951,
+                    "contig_hists": [{
+                                    "lengths":      [10014],
+                                    "counts":       [1]
+                            }]
+            }
+    }
+    
+    # Comment lines begin with a # and are ignored, but must come after the header
+    # Format is:
+    #   [kmer] [num_paths] ...(ignored)
+    #   [FR] [num_juncs] [counts0,counts1,...] [juncs:ACAGT] [seq=... juncpos=... ...]
+    #
+    # Columns are separated by a single space.
+    # Columns 1-4 are required ([FR],..,[juncs]) everything after than is optional
+    
+    ACACGGCCC 1
+    F 67 1 CGGAATTTTACCTAGTAGATGCAAGCAATATGGAATAGTCTTGGCCATCCGATACTTGTACATGGTC seq=ACACGGCCCACGATTGCCTTAACATTTGGGGTG
+    AGCTATGCC 2
+    F 524 1 TATGGCGCGGGATAGCCGGGGAGTACATTGTAGAAGATAAGCAGGGATCTGGTTGCCAGGACAATCCCCAGGCTATAGCCGGGGGTTATCCCATCCCTGCTCTT
+    R 34 1 AATTCCTACTATCTTATCCACCTCGGAGCCAACC seq=GGCATAGCTTACAACAAGCATCTGGGGCTTTACACAGTGGGCAGTGGCGGCTGGACTGAAAAGCGA
+
