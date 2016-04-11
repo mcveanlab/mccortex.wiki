@@ -17,19 +17,17 @@ Link files
 ----------
 Link files are stored with the extension `.ctp` or `.ctp.gz` if compressed. They are plain text documents that start with a JSON header and are followed by the following format: a kmer line, followed by one or more link lines which start at the given kmer.
 
-**Kmer line:**
-`<kmer> <number of links>`:
-* `kmer` is the kmer key
-* number of links attached to this kmer
+**Kmer line:** `<kmer> <number of links>`
+* `kmer` is the [[kmer-key]] of the *initial kmer*
+* number of links attached to this kmer-key
 
 Kmers are those that have links attached. Only kmers that precede a collapse in the graph can have links attached.
 
-**link line:**
-`<F|R> <num_juncs> <counts0,counts1,...> <junctions> <seq=... juncpos=... ...>`
+**link line:** `<F|R> <num_juncs> <counts0,counts1,...> <junctions> <seq=... juncpos=... ...>`
 * `F|R` indicates if the link starts with the kmer in the forward (`F`) or reverse (`R`) orientation
 * `num_juncs` is the number of junction that this link spans. A junction is when the graph splits (forks) in the direction we are traversing. Edges coming together are not counted as junctions
 * `counts` is the number of times this link is seen in each sample
-* `junctions` the junction choices made by this link
+* `junctions` the junction choices made by this link. If this was `AG`, at the first junction we meet, we take the `A` edge. At the next junction we meet, we take the `G` edge.
 * `seq=...` this shortest sequence needed to reconstruct this link against the graph (includes initial kmer) [optional]
 * `juncpos=...` using the sequence given above, gives the indices of the kmers that have `out-degree > 1`. Zero based - index 0 would be the first kmer (seq[0..k]). [optional]
 
