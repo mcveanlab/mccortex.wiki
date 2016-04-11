@@ -31,7 +31,7 @@ Kmers are those that have links attached. Only kmers that precede a collapse in 
 * `counts` is the number of times this link is seen in each sample
 * `junctions` the junction choices made by this link
 * `seq=...` this shortest sequence needed to reconstruct this link against the graph (includes initial kmer) [optional]
-* `juncpos=...` using the sequence given above, gives the indices of the kmers that have `out-degree > 1`. Index 0 would be the first kmer (seq[0..k]).
+* `juncpos=...` using the sequence given above, gives the indices of the kmers that have `out-degree > 1`. Index 0 would be the first kmer (seq[0..k]). [optional]
 
 **Here is an example:**
 
