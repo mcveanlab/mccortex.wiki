@@ -30,7 +30,7 @@ This is the fastest way to use McCortex to go from sequence files to VCFs. It ru
 Construct graphs for three samples (using 70GB ram):
 
     mccortex31 build -m 70G -k 31 --sample NA12878 --seq input.fq.gz NA12878.ctx
-    mccortex31 build -m 70G -k 31 --sample Mickey --seq2 reads.1.fq.gz reads.2.fq.gz Mickey.ctx
+    mccortex31 build -m 70G -k 31 --sample Mickey --seq2 reads.1.fq.gz:reads.2.fq.gz Mickey.ctx
     mccortex31 build -m 70G -k 31 --sample Minnie --seq data.bam Minnie.ctx
 
 Construct graph for the reference (hg19)
@@ -112,7 +112,7 @@ This edits `in.ctx` to add missing edges between kmers. Later steps assume all e
 
 Thread reads through the graph to assist in assembly, generating file `refAndSamples.ctp.gz`:
 
-    mccortex31 thread -m 80G --seq2 NA12878.1.fq NA12878.2.fq --out NA12878.ctp.gz refAndSamples.ctx:1
+    mccortex31 thread -m 80G --seq2 NA12878.1.fq:NA12878.2.fq --out NA12878.ctp.gz refAndSamples.ctx:1
     mccortex31 thread -m 80G --seqi Mickey.bam --out Mickey.ctp.gz refAndSamples.ctx:2
     mccortex31 thread -m 80G --seqi Minnie.sam --out Minnie.ctp.gz refAndSamples.ctx:3
 
@@ -271,7 +271,7 @@ Input is `graph.ctx`, output is saved to `contig.ctx`. You can specify particula
 
 Filter reads by whether or not they share a kmer with a graph:
 
-    mccortex31 reads [--fasta|--fastq] --seq in1.fa out.se --seq2 in.1.fq in.2.fq out.pair in.ctx
+    mccortex31 reads [--fasta|--fastq] --seq in1.fa out.se --seq2 in.1.fq:in.2.fq out.pair in.ctx
 
 Will save reads from `in1.fa` to `out.se.fa.gz` and from `in.1.fq`,`in.2.fq` to `out.pair.1.fa.gz`,`out.pair.2.fa.gz`. Output options are `--fasta` or `--fastq`. Paired end reads (`--seq2`) are considered touching the graph if either read shares one or more kmers with the graph. Add the `--invert` option to select reads that DO NOT touch the graph.
 
