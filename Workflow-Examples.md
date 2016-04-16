@@ -108,7 +108,9 @@ Before threading reads through the graph, you must run `inferedges`:
 
     mccortex31 inferedges -m 50G in.ctx
 
-This edits `in.ctx` to add missing edges between kmers. Later steps assume all edges between kmers already exist.
+This edits `in.ctx` to add missing edges between kmers. Later steps assume all edges between [[adjacent kmers|infer edges]] already exist.
+
+Before threading reads, paired end reads that overlap should be merged. There are many good read merging programs that can be used, read more on the [[read threading]] page.
 
 Thread reads through the graph to assist in assembly, generating file `refAndSamples.ctp.gz`:
 
@@ -120,7 +122,7 @@ Now the link files `NA12878.ctp.gz`, `Mickey.ctp.gz` and `Minnie.ctp.gz` are rea
 
     mccortex31 contigs -m 100G -p 1:NA12878.ctp.gz -p 2:Mickey.ctp.gz -p 3:Minnie.ctp.gz refAndSamples.ctx
 
-Note: the reference is colour 0 in the above example.
+The reference is colour 0 in the above example. Read more on [[graph links]].
 
 <a name="LinkErrorCleaning" />
 ## Link Error Cleaning
