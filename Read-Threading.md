@@ -2,7 +2,7 @@ The `thread` command error corrects reads so they match the graph, then uses seq
 
 Before running the `thread` command, you should run the `inferedges` [[command|Infer-Edges]] on the graph.
 
-Paired end reads that overlap should also be merged in order to give the most information. The read threading steps attempts to error correct reads and fill in insert gaps, but it cannot merge overlapping reads. Instead there are many good tools for this. We considered implementing this functionality ourselves, but want to avoid "re-inventing the wheel" and would likely not perform as well as existing solutions. We suggest using [FLASH](https://ccb.jhu.edu/software/FLASH/), [COPE](http://www.ncbi.nlm.nih.gov/pubmed/23044551), [PEAR](http://www.exelixis-lab.org/web/software/pear) or [PANDASeq](https://github.com/neufeld/pandaseq).
+Paired end reads that overlap should also be merged in order to give the most information. The read threading steps attempts to error correct reads and fill in insert gaps, but it cannot merge overlapping reads. Instead there are many good tools for this. We considered implementing this functionality ourselves, but want to avoid "re-inventing the wheel". Any solution we came up with would be unlikely to outperform existing solutions. We suggest using [FLASH](https://ccb.jhu.edu/software/FLASH/), [COPE](http://www.ncbi.nlm.nih.gov/pubmed/23044551), [PEAR](http://www.exelixis-lab.org/web/software/pear) or [PANDASeq](https://github.com/neufeld/pandaseq).
 
 If you only want to error correct reads to match the graph, you can use the McCortex [[correct|Read-error-correction]] command.
 
