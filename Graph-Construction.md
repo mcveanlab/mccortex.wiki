@@ -38,7 +38,7 @@ Example:
        mccortex31 build -k 31 -m 60G --fq-cutoff 5 --cut-hp 8 \
                         --sample bob --seq bob.bam \
                         --sample dylan --remove_pcr --seq dylan.sam \
-                                       --keep_pcr --fq_offset 33 \
+                                       --keep-pcr --fq-offset 33 \
                                        --seq2 dylan.1.fq.gz dylan.2.fq.gz \
                         bob.dylan.k31.ctx
 
