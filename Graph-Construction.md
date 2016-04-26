@@ -35,7 +35,7 @@ PCR duplicate removal works by ignoring read (pairs) if (both) reads start at th
 
 Example:
 
-       mccortex31 build -k 31 -m 60G --fq_threshold 5 --cut_hp 8 \
+       mccortex31 build -k 31 -m 60G --fq-cutoff 5 --cut-hp 8 \
                         --sample bob --seq bob.bam \
                         --sample dylan --remove_pcr --seq dylan.sam \
                                        --keep_pcr --fq_offset 33 \
