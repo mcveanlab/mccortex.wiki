@@ -1,7 +1,7 @@
       usage: mccortex31 clean [options] <in.ctx> [in2.ctx ...]
 
         Clean a cortex graph. Joins graphs first, if multiple inputs given.
-        If neither -t or -s specified, just saves output statistics.
+        If neither -T or -U specified, just saves output statistics.
 
         -h, --help                  This help message
         -q, --quiet                 Silence status output normally printed to STDERR
