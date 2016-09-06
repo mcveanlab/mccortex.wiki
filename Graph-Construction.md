@@ -1,3 +1,9 @@
+## Example:
+
+    mccortex31 build --kmer 31 --sample NA12878 --seq NA12878.bam --seq2 r1.fq:f2.fq NA12878.k31.ctx
+
+## Command help:
+
       usage: mccortex31 build [options] <out.ctx>
 
         Build a cortex graph.  
@@ -33,7 +39,7 @@ PCR duplicate removal works by ignoring read (pairs) if (both) reads start at th
 
 `--graph` argument can have colours specifed e.g. `in.ctx:0,6-8` will load samples 0,6,7,8. Graphs are loaded into new colours. 
 
-Example:
+## Extended Example:
 
        mccortex31 build -k 31 -m 60G --fq-cutoff 5 --cut-hp 8 \
                         --sample bob --seq bob.bam \
