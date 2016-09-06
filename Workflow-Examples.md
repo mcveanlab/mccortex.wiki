@@ -218,7 +218,7 @@ Once you have called variants with the [Bubble Caller](#CallVariants) or the [Br
     bgzip calls.norm.vcf
     bcftools index calls.norm.vcf.gz
 
-Next see VCF [coverage](#GenotypingAVCF) and [genotyping](#GenotypingAVCF).
+Next see VCF [coverage](#VCFGraphCoverage) and [genotyping](#GenotypingAVCF).
 
 <a name="VCFGraphCoverage" />
 ### Annotating a VCF with graph coverage
@@ -237,6 +237,8 @@ For each sample in the graph, we add a sample to the VCF with the same name. For
 
 Coverage is calculated by assembling all local haplotypes and finding which kmers uniquely support an alternative allele. We then report the number and mean [[kmer coverage]] on each reference and alternative allele.
 
+See full page on [[VCF Genotyping]].
+
 <a name="GenotypingAVCF" />
 ### Genotyping
 
@@ -245,6 +247,8 @@ After adding sample coverage for variants using the `vcfcov` -- one sample at a 
     mccortex31 vcfgeno -m 60G --out out.vcf.gz --cov 40 in.vcf graph.ctx
 
 Adding `-r` (`--rm-cov`) will remove the annotations added by `vcfcov` after setting the genotype.
+
+See full page on [[VCF Genotyping]].
 
 <a name="AssembleContigs" />
 ## Assemble Contigs
