@@ -130,7 +130,8 @@ The reference is colour 0 in the above example. Read more on [[graph links]].
 Once a set of links have been generated, we need to remove links due to sequencing error. This is done in two steps: first we use the first 1,000 kmers (with links) to pick a cleaning threshold, then we use the cleaning threshold to create a cleaned set of links.
 
     mccortex31 links -T 0.001 -L 1000 graph.raw.ctp.gz 2> links.log
-    LINK_THRESH=`grep 'suggested_cutoffs=' links.log | grep -oE '[0-9,]+$'`
+    mccortex31 links -T link.stats.txt -L 1000 graph.raw.ctp.gz
+    LINK_THRESH=`grep 'suggested_cutoff=' link.stats.txt | grep -oE '[0-9,]+$'`
     mccortex31 links --clean $LINK_THRESH --out graph.clean.ctp.gz graph.raw.ctp.gz
 
 Cleaning links also removes redundant links. Combined with removing rare links, this reduces the memory required to store graph connectivity.
