@@ -13,6 +13,16 @@ Traversal
 ---------
 Given three points in a graph: **A**,**B**,**C**, if we can traverse from **B**->**A** and from **A**->**C**, then we can traverse from **B**->**C**.
 
+Building and cleaning
+---------------------
+
+To build, pick cleaning threshold and clean links:
+
+    mccortex31 thread -m 1G -o graph.raw.ctp.gz -1 seq.fa graph.clean.ctx
+    mccortex31 links -T 0.001 -L 1000 graph.raw.ctp.gz 2> links.log
+    LINK_THRESH=`grep 'suggested_cutoffs=' links.log | grep -oE '[0-9,]+$'`
+    mccortex31 links --clean $LINK_THRESH --out graph.clean.ctp.gz graph.raw.ctp.gz
+
 Link files
 ----------
 Link files are stored with the extension `.ctp` or `.ctp.gz` if compressed. They are plain text documents that start with a JSON header and are followed by the following format: a kmer line, followed by one or more link lines which start at the given kmer.
@@ -106,4 +116,3 @@ Kmers are those that have links attached. Only kmers that precede a collapse in 
     AGCTATGCC 2
     F 524 1 TATGGCGCGGGATAGCCGGGGAGTACATTGTAGAAGATAAGCAGGGATCTGGTTGCCAGGACAATCCCCAGGCTATAGCCGGGGGTTATCCCATCCCTGCTCTT
     R 34 1 AATTCCTACTATCTTATCCACCTCGGAGCCAACC seq=GGCATAGCTTACAACAAGCATCTGGGGCTTTACACAGTGGGCAGTGGCGGCTGGACTGAAAAGCGA
-
