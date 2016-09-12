@@ -19,8 +19,8 @@ Building and cleaning
 To build, pick cleaning threshold and clean links:
 
     mccortex31 thread -m 1G -o graph.raw.ctp.gz -1 seq.fa graph.clean.ctx
-    mccortex31 links -T 0.001 -L 1000 graph.raw.ctp.gz 2> links.log
-    LINK_THRESH=`grep 'suggested_cutoffs=' links.log | grep -oE '[0-9,]+$'`
+    mccortex31 links -T link.stats.txt -L 1000 graph.raw.ctp.gz
+    LINK_THRESH=`grep 'suggested_cutoff=' link.stats.txt | grep -oE '[0-9,]+$'`
     mccortex31 links --clean $LINK_THRESH --out graph.clean.ctp.gz graph.raw.ctp.gz
 
 Link files
