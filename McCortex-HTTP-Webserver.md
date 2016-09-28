@@ -1,10 +1,10 @@
 Python script `scripts/mccortex-server.py` starts a webserver which answers queries with JSON:
 
-    usage: python mccortex-server.py <port> [mccortex args]
+    usage: python scripts/python/mccortex-server.py <port> [-k,--kmer <K>] [mccortex args]
 
 The script starts up McCortex and loads the graph and link files, which are stored in memory. It then starts listening on the given port for HTTP connections. Starting the server:
 
-    ./scripts/mccortex-server.py 2306 -m 80G --coverages --edges -p NA12878.ctp.gz NA12878.ctx
+    ./scripts/mccortex-server.py 2306 -k 21 -m 80G --coverages --edges -p NA12878.ctp.gz NA12878.ctx
 
 ### Kmer query
 
