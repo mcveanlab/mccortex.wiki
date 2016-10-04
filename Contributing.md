@@ -3,7 +3,7 @@ We welcome pull requests and bug reports through GitHub. You may want to submit 
 Git Branches
 ------------
 
-Please submit pull requests to the `develop branch`. When stable we merge `develop` into `master`. 
+Please submit pull requests to the `develop` branch. When stable we merge `develop` into `master`. 
 
 Project Structure
 -----------------
