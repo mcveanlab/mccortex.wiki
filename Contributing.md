@@ -1,5 +1,10 @@
 We welcome pull requests and bug reports through GitHub. You may want to submit an issue to discuss large changes first, before implementing them. If you do add code, please add your name to the AUTHORS file. Code should compile on mac and linux with clang and gcc without errors or warnings.
 
+Git Branches
+------------
+
+Please submit pull requests to the `develop branch`. When stable we merge `develop` into `master`. 
+
 Project Structure
 -----------------
 
