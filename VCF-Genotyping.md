@@ -14,7 +14,8 @@ You need a VCF, the reference genome and uncleaned graph files for your samples 
 
 Notes:
 - `-r <ref.fa>` can be specified multiple times if your reference is in more than one file.
-- The VCF must be sorted, and the reference must contain all chromosomes referenced in the VCF
+- The VCF must be sorted, and the reference must contain all chromosomes referenced in the VCF (you can sort a vcf with `<mccortex-dir>/libs/biogrok/vcf-sort`)
+- The VCF must have duplicate entries removed. Indels need to be left-aligned to ensure duplicates are removed.
 - The order of the chromosomes in the VCF and reference do not matter and do not need to be the same. 
 - Input/output formats can be any of: vcf, vcf.gz, bcf
 
