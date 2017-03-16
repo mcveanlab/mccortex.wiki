@@ -7,11 +7,11 @@ File formats are auto-detected. Commands can also read from a pipe e.g.
 
 It is a bad idea to use such a pipe to merge files of different formats into a single `--seq` argument. This also includes FASTQ files with different quality offsets.
 
-### Graph & Path Files
+### Graph & Link Files
 
-Cortex graph files are stored in `.ctx` files. Data about graph connectivity / assembly paths are stored in `.ctp` files.
+Cortex graph files are stored in `.ctx` files. Data about graph connectivity / assembly paths (known as "links") are stored in `.ctp` files (previously called 'path files').
 
-Graph and path files can be loaded by specifying a subset of colours:
+Graph and link files can be loaded by specifying a subset of colours:
 
     in.ctx:0,3-6
 
