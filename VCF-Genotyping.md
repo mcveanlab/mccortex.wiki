@@ -42,8 +42,8 @@ Output VCF: `calls.gt.vcf`
 
 For each sample in the graph, we add a sample to the VCF with the same name. For each sample we add two fields:
 
-- K31R mean coverage of kmers unique to the reference
-- K31A mean coverage of kmers unique to the alternative allele
+- `K31R`: mean coverage of kmers unique to the reference
+- `K31A`: mean coverage of kmers unique to the alternative allele
 
 `vcfcov` works with biallelic and multiallelic VCFs. The VCF must be sorted and will be printed in the order it was read in. With no `--out` argument `vcfcov` prints to STDOUT.
 
