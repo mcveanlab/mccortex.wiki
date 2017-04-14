@@ -1,3 +1,13 @@
+Opps, I cloned without `--recursive`
+------------------------------------
+
+Fix with:
+
+    git submodule update --init --recursive
+    make all
+
+The recursive flag (`git clone --recursive ...`) tells git to download additional git repos found within the McCortex repo. These repos are required libraries. 
+
 Why can't I edit the graph after adding links?
 ----------------------------------------------
 
