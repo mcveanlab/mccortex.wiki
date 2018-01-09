@@ -21,7 +21,7 @@ You can specify to only load some of the colours of a graph using the `<in.ctx>:
     in.ctx:1,4
     in.ctx:9,1-4,3,12  (i.e. 9,1,2,3,4,3,12)
 
-You can specify which colour to start loading into using the <into>:<in.ctx> syntax.  In this case `<into>` must be a single number if it is specified. If it is empty, the next empty colour is used.
+You can specify which colour to start loading into using the `<into>:<in.ctx>` syntax.  In this case `<into>` must be a single number if it is specified. If it is empty, the next empty colour is used.
 
 
 
