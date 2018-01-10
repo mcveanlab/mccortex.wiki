@@ -23,5 +23,10 @@ You can specify to only load some of the colours of a graph using the `<in.ctx>:
 
 You can specify which colour to start loading into using the `<into>:<in.ctx>` syntax.  In this case `<into>` must be a single number if it is specified. If it is empty, the next empty colour is used.
 
+## Examples
 
+Load arbitrary colors from three graphs into colour zero of a new graph:
 
+```bash
+mccortex join out.ctx 0:in1.ctx:2 0:in2.ctx:1 0:in3.ctx:3
+```
