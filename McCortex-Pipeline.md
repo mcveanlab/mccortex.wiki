@@ -67,7 +67,7 @@ To run your pipeline you need to pass two options, `CTXDIR` the path to McCortex
 
     make -f my_job_script.mk CTXDIR=~/bin/mccortex MEM=120G [optional-target]
 
-`MEM` is used as a guide and usage may be slightly above the given value. To be save, pass a value lower than your machine limit. 
+`MEM` is used as a guide and usage may be slightly above the given value. To be safe, pass a value lower than your machine limit. 
 
 You can specify what you would like to run by adding a target to the end the command:
 * `graphs`       - build and clean graphs
