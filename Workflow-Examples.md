@@ -100,10 +100,10 @@ C) Another way to achieve pooled cleaning is to create a graph of kmers you want
 
 The command `mccortex31 clean` has the option of writing out histograms of supernode lengths and coverages with the `--covg-before`, `--covg-after`, `--len-before` and `--len-after` arguments. You can plot the results of these using a pair of scripts bundled with McCortex in the `scripts/` directory (requires `R` and R packages `ggplot2` and `gridExtra`):
 
-    scripts/plot-covg-hist.R covg.before_cleaning.csv covg.before_cleaning.pdf
-    scripts/plot-covg-hist.R covg.after_cleaning.csv covg.after_cleaning.pdf
-    scripts/plot-length-hist.R length.before_cleaning.csv length.before_cleaning.pdf
-    scripts/plot-length-hist.R length.after_cleaning.csv length.after_cleaning.pdf
+    scripts/R/plot-covg-hist.R covg.before_cleaning.csv covg.before_cleaning.pdf
+    scripts/R/plot-covg-hist.R covg.after_cleaning.csv covg.after_cleaning.pdf
+    scripts/R/plot-length-hist.R length.before_cleaning.csv length.before_cleaning.pdf
+    scripts/R/plot-length-hist.R length.after_cleaning.csv length.after_cleaning.pdf
 
 
 ## Read Threading
@@ -305,13 +305,13 @@ Will save reads from `in1.fa` to `out.se.fa.gz` and from `in.1.fq`,`in.2.fq` to 
 
 Requires [GraphViz](http://www.graphviz.org/) which provides the `dot` command.  Flattens any colours in the graph:
 
-    ./scripts/cortex_to_graphviz.pl graph.ctx:0,3 | dot -Tpdf > kmers.pdf
+    ./scripts/perl/mccortex-graph-to-graphviz.pl graph.ctx:0,3 | dot -Tpdf > kmers.pdf
 
 Or to merge adjacent kmers add the `--simplify` option:
 
-    ./scripts/cortex_to_graphviz.pl --simplify graph.ctx:0,3 | dot -Tpdf > contigs.pdf
+    ./scripts/perl/mccortex-graph-to-graphviz.pl --simplify graph.ctx:0,3 | dot -Tpdf > contigs.pdf
 
-Or you can just use `./scripts/cortex_to_graphviz.pl` to generate dot files.
+Or you can just use `./scripts/perl/mccortex-graph-to-graphviz.pl` to generate dot files.
 
 You can generate a plot of a de Bruijn graph straight from sequence files using `scripts/seq2pdf.sh`:
 
