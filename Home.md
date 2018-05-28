@@ -18,8 +18,7 @@ McCortex is released under the [[MIT|http://opensource.org/licenses/MIT]] licens
 
 
 If you find McCortex useful, please cite our paper:
-- Integrating long-range connectivity information into de Bruijn graphs Turner I, Garimella 
- K, Iqbal Z, McVean G (BioRxiv) (2017) http://www.biorxiv.org/content/early/2017/06/09/147777
+- _Integrating long-range connectivity information into de Bruijn graphs;_ Turner I, Garimella K, Iqbal Z, McVean G (Bioinformatics; Advanced access 15 March 2018) https://academic.oup.com/bioinformatics/advance-article/doi/10.1093/bioinformatics/bty157/4938484
 
 Other Cortex papers:
 - De novo assembly and genotyping of variants using colored de Bruijn graphs, Iqbal(), Caccamo(), Turner, Flicek, McVean (Nature Genetics) (2012) (doi:10.1038/ng.1028) http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3272472
