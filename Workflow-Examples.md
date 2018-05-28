@@ -5,6 +5,7 @@
 - [Merge graphs](#MergeGraphs)
 - [Kmer distance matrix](#KmerDistMatrix)
 - [Kmer error cleaning](#KmerErrorCleaning)
+  * [Plot kmer coverage distribution](#PlotCovgDistribution)
 - [Read threading](#ReadThreading)
 - [Link error cleaning](#LinkErrorCleaning)
 - [Merge links](#MergeLinks)
@@ -19,13 +20,13 @@
 - [Filter reads](#FilterReads)
 - [Plot graph](#PlotGraph)
 
-<a name="AutomaticallyRunning"/>
 ## Automatically Running McCortex Pipeline
+<a name="AutomaticallyRunning"/>
 
 This is the fastest way to use McCortex to go from sequence files to VCFs. It runs with the most common settings and you only need to run two commands. You need to create a text file listing your samples and their input sequences files (any mix of SAM/BAM/FASTA/FASTQ or gzipped FASTA/FASTQ is ok). Then give this file to `scripts/make-pipeline.pl`, along with a reference if you have one. Read more about the [[McCortex Pipeline]]. Otherwise the sections below will walk you through the individual steps to use McCortex.
 
-<a name="BuildGraph"/>
 ## Graph Construction
+<a name="BuildGraph"/>
 
 Construct graphs for three samples (using 70GB ram):
 
@@ -37,22 +38,24 @@ Construct graph for the reference (hg19)
 
     mccortex31 build -m 70G -k 31 --sample hg19 --seq hg19.fa.gz hg19.ctx
 
-<a name="GFAOutput"/>
+
 ## Graphical Fragment Assembly (GFA) representaiton
+<a name="GFAOutput"/>
 
 Generate a GFA representation of the unitig graph with:
 
     mccortex31 unitigs --gfa graph.ctx > graph.gfa
 
-<a name="MergeGraphs"/>
 ## Merging Graphs
+<a name="MergeGraphs"/>
 
 Merge multiple graphs together. Graphs are kept as separate colours unless the `--flatten` option is used. To combine three graphs into refAndSamples.ctx:
 
     mccortex31 join --out refAndSamples.ctx NA12878.ctx Mickey.ctx Minnie.ctx
 
-<a name="KmerDistMatrix">
+
 ## Colour kmer distance matrix
+<a name="KmerDistMatrix"/>
 
 To generate a matrix of how many kmers are shared with between any pair of colours, use the `dist` command:
 
@@ -60,12 +63,14 @@ To generate a matrix of how many kmers are shared with between any pair of colou
 
 Generated file `dist.tsv` is a tab separated matrix like so:
 
-    .	col0	col1
-    col0	2874186023	2107456247
-    col1	0	2796104371
+    . col0  col1
+    col0  2874186023  2107456247
+    col1  0 2796104371
 
-<a name="KmerErrorCleaning"/>
+
 ## Kmer Error Cleaning
+<a name="KmerErrorCleaning"/>
+
 There are two options here depending on sequence coverage.
 
 A) 'Clean' graphs to remove sequencing error (per sample, for high coverage samples):
@@ -91,6 +96,7 @@ C) Another way to achieve pooled cleaning is to create a graph of kmers you want
     mccortex31 join -m 100G --out pop.clean.ctx --intersect keep.kmers.ctx NA12878.ctx Mickey.ctx Minnie.ctx
 
 ### Plot Coverage Distribution
+<a name="PlotCovgDistribution" />
 
 The command `mccortex31 clean` has the option of writing out histograms of supernode lengths and coverages with the `--covg-before`, `--covg-after`, `--len-before` and `--len-after` arguments. You can plot the results of these using a pair of scripts bundled with McCortex in the `scripts/` directory (requires `R` and R packages `ggplot2` and `gridExtra`):
 
@@ -99,8 +105,9 @@ The command `mccortex31 clean` has the option of writing out histograms of super
     scripts/plot-length-hist.R length.before_cleaning.csv length.before_cleaning.pdf
     scripts/plot-length-hist.R length.after_cleaning.csv length.after_cleaning.pdf
 
-<a name="ReadThreading" />
+
 ## Read Threading
+<a name="ReadThreading" />
 
 Read threading aligns reads against the graph and generates graph `links' which store long range connectivity information. This is per-sample information (each sample has its own set of links).
 
@@ -124,8 +131,9 @@ Now the link files `NA12878.ctp.gz`, `Mickey.ctp.gz` and `Minnie.ctp.gz` are rea
 
 The reference is colour 0 in the above example. Read more on [[graph links]].
 
-<a name="LinkErrorCleaning" />
+
 ## Link Error Cleaning
+<a name="LinkErrorCleaning" />
 
 Once a set of links have been generated, we need to remove links due to sequencing error. This is done in two steps: first we use the first 1,000 kmers (with links) to pick a cleaning threshold, then we use the cleaning threshold to create a cleaned set of links.
 
@@ -135,15 +143,17 @@ Once a set of links have been generated, we need to remove links due to sequenci
 
 Cleaning links also removes redundant links. Combined with removing rare links, this reduces the memory required to store graph connectivity.
 
-<a name="MergeLinks" />
+
 ## Merge Link Files
+<a name="MergeLinks" />
 
 Similar to the `join` command, `pjoin` merges link files.
 
     mccortex31 pjoin -m 30G -o refAndNA12878.ctp.gz ref.ctp.gz NA12878.ctp.gz
 
-<a name="CallingVariants" />
+
 ## Calling variants
+<a name="CallingVariants" />
 
 There are two algorithms for identifying putative variants in a McCortex graph -- the bubble and breakpoint callers. Both work with one or more graph colours (i.e. multi-sample). The bubble caller optionally takes a reference colour, the breakpoint caller requires a reference.
 
@@ -155,8 +165,9 @@ Calling variants is a four step process:
 4. add sample coverage with `vcfcov` command
 5. genotype samples with `vcfgeno` command
 
-<a name="BubbleCaller" />
+
 ### Bubble caller
+<a name="BubbleCaller" />
 
     mccortex31 bubbles -m 100G --out denovo.bubbles.gz --haploid 0 -p refAndSamples.ctp.gz refAndSamples.ctx
 
@@ -184,8 +195,9 @@ Then we align the alleles to the reference and generate a VCF
 
 This generates a VCF of sites without genotypes and will contain duplicates. See the [VCF post processing](#CleanupVCF) section to sort, remove duplicates, index and clean up your VCF.
 
-<a name="BreakpointCaller" />
+
 ### Breakpoint caller
+<a name="BreakpointCaller" />
 
 If you have an assembled genome, you can compare your sequenced samples to it to identify large variants and re-arrangements:
 
@@ -207,8 +219,9 @@ Results can be plotted on a [Circos](http://circos.ca) plot using a perl script 
 
 Plot appears in `out-dir/circos.png`. 
 
-<a name="CleanupVCF" />
+
 ### Post processing a VCF
+<a name="CleanupVCF" />
 
 Once you have called variants with the [Bubble Caller](#CallVariants) or the [Breakpoint Caller](#CallBreakpoints), you are left with an unsorted VCF `calls.raw.vcf`. Our proposed post-processing sorts, removes duplicates, renames variants, compresses and indexes the VCF:
 
@@ -220,8 +233,9 @@ Once you have called variants with the [Bubble Caller](#CallVariants) or the [Br
 
 Next see VCF [coverage](#VCFGraphCoverage) and [genotyping](#GenotypingAVCF).
 
-<a name="VCFGraphCoverage" />
+
 ### Annotating a VCF with graph coverage
+<a name="VCFGraphCoverage" />
 
 Given a sorted VCF, a reference and a cortex graph, we can annotate the VCF with the coverage for each sample in the graph:
 
@@ -239,8 +253,9 @@ Coverage is calculated by assembling all local haplotypes and finding which kmer
 
 See full page on [[VCF Genotyping]].
 
-<a name="GenotypingAVCF" />
+
 ### Genotyping
+<a name="GenotypingAVCF" />
 
 After adding sample coverage for variants using the `vcfcov` -- one sample at a time or all at once -- you can genotype a VCF with:
 
@@ -250,8 +265,9 @@ Adding `-r` (`--rm-cov`) will remove the annotations added by `vcfcov` after set
 
 See full page on [[VCF Genotyping]].
 
-<a name="AssembleContigs" />
+
 ## Assemble Contigs
+<a name="AssembleContigs" />
 
 Pull out contigs from an individual in a population.  Fills in low coverage gaps in sequence from the population if unconfounded.
 
@@ -263,8 +279,9 @@ The `contigs` command uses random kmers to seed contigs, therefore it may print 
 
 More on the [[contig assembly]] page.
 
-<a name="FilterSubgraph" />
+
 ## Filter A Subgraph
+<a name="FilterSubgraph" />
 
 Pull out a region of interest using a set of reads or kmers. The subgraph command searches out from the seed kmers by `dist` kmers (`dist >= 0`).
 
@@ -272,8 +289,9 @@ Pull out a region of interest using a set of reads or kmers. The subgraph comman
 
 Input is `graph.ctx`, output is saved to `contig.ctx`. You can specify particular colours on the input to keep in the output. Add the `--invert` option to invert the kmers selected - only take those further than `dist` kmers.
 
-<a name="FilterReads" />
+
 ## Filter Reads Against A Graph
+<a name="FilterReads" />
 
 Filter reads by whether or not they share a kmer with a graph:
 
@@ -281,8 +299,9 @@ Filter reads by whether or not they share a kmer with a graph:
 
 Will save reads from `in1.fa` to `out.se.fa.gz` and from `in.1.fq`,`in.2.fq` to `out.pair.1.fa.gz`,`out.pair.2.fa.gz`. Output options are `--fasta` or `--fastq`. Paired end reads (`--seq2`) are considered touching the graph if either read shares one or more kmers with the graph. Add the `--invert` option to select reads that DO NOT touch the graph.
 
-<a name="PlotGraph" />
+
 ## Plot Graph
+<a name="PlotGraph" />
 
 Requires [GraphViz](http://www.graphviz.org/) which provides the `dot` command.  Flattens any colours in the graph:
 
