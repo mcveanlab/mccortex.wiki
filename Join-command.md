@@ -28,5 +28,5 @@ You can specify which colour to start loading into using the `<into>:<in.ctx>` s
 Load arbitrary colors from three graphs into colour zero of a new graph:
 
 ```bash
-mccortex join out.ctx 0:in1.ctx:2 0:in2.ctx:1 0:in3.ctx:3
+mccortex31 join --out out.ctx 0:in1.ctx:2 0:in2.ctx:1 0:in3.ctx:3
 ```
